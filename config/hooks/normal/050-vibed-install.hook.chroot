@@ -1,0 +1,231 @@
+#!/bin/sh
+set -e
+
+echo "[Vibed OS] Installing full theme, icons, sounds, apps, and branding..."
+SRC="/opt/vibed-src"
+
+# 1. OS Branding
+cat > /etc/os-release <<'EOF'
+PRETTY_NAME="Vibed OS 0.1.0 (Glass)"
+NAME="Vibed OS"
+VERSION_ID="0.1.0"
+VERSION="0.1.0 (Glass)"
+VERSION_CODENAME=trixie
+ID=vibed
+ID_LIKE=debian
+HOME_URL="https://github.com/vibed-os/vibed-os"
+SUPPORT_URL="https://github.com/vibed-os/vibed-os/issues"
+BUG_REPORT_URL="https://github.com/vibed-os/vibed-os/issues"
+EOF
+
+# 2. Logos & Calamares Branding
+install -Dm644 "${SRC}/theme/vibed-logo.svg" /usr/share/pixmaps/vibed-logo.svg
+mkdir -p /etc/calamares/branding/vibed
+install -Dm644 "${SRC}/theme/vibed-logo.svg" /etc/calamares/branding/vibed/logo.svg
+install -Dm644 "${SRC}/theme/vibed-logo.svg" /etc/calamares/branding/vibed/welcome.svg
+
+# 3. Dynamic Wallpapers (Dawn / Day / Sunset / Night / Light)
+mkdir -p /usr/share/wallpapers/VibedGlass/contents/images
+install -Dm644 "${SRC}/theme/wallpapers/metadata.json" /usr/share/wallpapers/VibedGlass/metadata.json
+install -Dm644 "${SRC}/theme/wallpapers/vibed-glass-dark.svg" /usr/share/wallpapers/VibedGlass/contents/images/dark.svg
+install -Dm644 "${SRC}/theme/wallpapers/vibed-glass-light.svg" /usr/share/wallpapers/VibedGlass/contents/images/light.svg
+install -Dm644 "${SRC}/theme/wallpapers/vibed-glass-dawn.svg" /usr/share/wallpapers/VibedGlass/contents/images/dawn.svg
+install -Dm644 "${SRC}/theme/wallpapers/vibed-glass-day.svg" /usr/share/wallpapers/VibedGlass/contents/images/day.svg
+install -Dm644 "${SRC}/theme/wallpapers/vibed-glass-sunset.svg" /usr/share/wallpapers/VibedGlass/contents/images/sunset.svg
+
+# 4. Original Icon Theme (inherits breeze-dark)
+mkdir -p /usr/share/icons/VibedIcons
+cp -r "${SRC}/theme/icons/VibedIcons/"* /usr/share/icons/VibedIcons/
+
+# 5. Original Synthesized Sound Theme
+mkdir -p /usr/share/sounds/VibedGlass/stereo
+install -Dm644 "${SRC}/theme/sounds/index.theme" /usr/share/sounds/VibedGlass/index.theme
+python3 "${SRC}/theme/sounds/build_sounds.py" /usr/share/sounds/VibedGlass/stereo || true
+
+# 6. Color Schemes
+mkdir -p /usr/share/color-schemes
+install -Dm644 "${SRC}/theme/color-schemes/VibedGlassDark.colors" /usr/share/color-schemes/VibedGlassDark.colors
+install -Dm644 "${SRC}/theme/color-schemes/VibedGlassLight.colors" /usr/share/color-schemes/VibedGlassLight.colors
+
+# 7. Aurorae Window Decoration (rounded corners + left traffic-light buttons)
+mkdir -p /usr/share/aurorae/themes/VibedGlass
+cp -f "${SRC}/window-decoration/VibedGlass/"* /usr/share/aurorae/themes/VibedGlass/
+
+# 8. Konsole Glass Theme
+mkdir -p /usr/share/konsole
+install -Dm644 "${SRC}/theme/konsole/VibedGlass.colorscheme" /usr/share/konsole/VibedGlass.colorscheme
+install -Dm644 "${SRC}/theme/konsole/Vibed.profile" /usr/share/konsole/Vibed.profile
+mkdir -p /etc/skel/.config
+cat > /etc/skel/.config/konsolerc <<'EOF'
+[Desktop Entry]
+DefaultProfile=Vibed.profile
+EOF
+
+# 9. Firefox ESR Glassy Rounded Theme defaults (applied to new user profile template)
+mkdir -p /etc/skel/.mozilla/firefox/vibed.default-esr/chrome
+install -Dm644 "${SRC}/theme/firefox/userChrome.css" /etc/skel/.mozilla/firefox/vibed.default-esr/chrome/userChrome.css
+install -Dm644 "${SRC}/theme/firefox/user.js" /etc/skel/.mozilla/firefox/vibed.default-esr/user.js
+cat > /etc/skel/.mozilla/firefox/profiles.ini <<'EOF'
+[Profile0]
+Name=default-esr
+IsRelative=1
+Path=vibed.default-esr
+Default=1
+
+[General]
+StartWithLastProfile=1
+Version=2
+EOF
+
+# 10. SDDM Login Theme
+mkdir -p /usr/share/sddm/themes/vibed
+cp -f "${SRC}/theme/sddm/"* /usr/share/sddm/themes/vibed/
+mkdir -p /etc/sddm.conf.d
+cat > /etc/sddm.conf.d/10-vibed.conf <<'EOF'
+[Theme]
+Current=vibed
+
+[General]
+DisplayServer=wayland
+EOF
+
+# 11. Plymouth Boot Splash
+mkdir -p /usr/share/plymouth/themes/vibed
+cp -f "${SRC}/theme/plymouth/"* /usr/share/plymouth/themes/vibed/
+if command -v rsvg-convert >/dev/null 2>&1; then
+    rsvg-convert -w 160 -h 160 "${SRC}/theme/vibed-logo.svg" -o /usr/share/plymouth/themes/vibed/logo.png
+elif command -v python3 >/dev/null 2>&1; then
+    python3 - <<'PYEOF'
+from PIL import Image, ImageDraw
+img = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+d = ImageDraw.Draw(img)
+d.rounded_rectangle([8, 8, 152, 152], radius=36, fill=(56, 189, 248, 255))
+d.line([(42, 46), (80, 118), (118, 46)], fill=(255, 255, 255, 245), width=14, joint="curve")
+img.save("/usr/share/plymouth/themes/vibed/logo.png")
+PYEOF
+fi
+plymouth-set-default-theme -R vibed || true
+
+# 12. Custom Apps & Desktop Suite
+install -Dm755 "${SRC}/vibetime/vibetime.py" /usr/local/bin/vibetime
+install -Dm644 "${SRC}/vibetime/vibetime.desktop" /usr/share/applications/vibetime.desktop
+
+install -Dm755 "${SRC}/vibed-notes/vibed_notes.py" /usr/local/bin/vibed-notes
+install -Dm644 "${SRC}/vibed-notes/vibed-notes.desktop" /usr/share/applications/vibed-notes.desktop
+
+install -Dm644 "${SRC}/vibed-pages/vibed-pages.desktop" /usr/share/applications/vibed-pages.desktop
+install -Dm644 "${SRC}/vibed-pages/vibed-sheets.desktop" /usr/share/applications/vibed-sheets.desktop
+install -Dm644 "${SRC}/vibed-pages/vibed-slides.desktop" /usr/share/applications/vibed-slides.desktop
+
+install -Dm755 "${SRC}/vibed-settings/vibed_settings.py" /usr/local/bin/vibed-settings
+install -Dm755 "${SRC}/vibed-settings/welcome_wizard.py" /usr/local/bin/vibed-welcome
+install -Dm644 "${SRC}/vibed-settings/vibed-settings.desktop" /usr/share/applications/vibed-settings.desktop
+
+install -Dm755 "${SRC}/plasma-widgets/vibed_spotlight.py" /usr/local/bin/vibed-spotlight
+install -Dm644 "${SRC}/plasma-widgets/vibed-spotlight.desktop" /usr/share/applications/vibed-spotlight.desktop
+
+install -Dm755 "${SRC}/plasma-widgets/vibed_control_center.py" /usr/local/bin/vibed-control-center
+install -Dm644 "${SRC}/plasma-widgets/vibed-control-center.desktop" /usr/share/applications/vibed-control-center.desktop
+
+install -Dm755 "${SRC}/plasma-widgets/vibed_launcher.py" /usr/local/bin/vibed-launcher
+install -Dm644 "${SRC}/plasma-widgets/vibed-launcher.desktop" /usr/share/applications/vibed-launcher.desktop
+
+install -Dm755 "${SRC}/plasma-widgets/vibed_stacks.py" /usr/local/bin/vibed-stacks
+install -Dm644 "${SRC}/plasma-widgets/vibed-stacks.desktop" /usr/share/applications/vibed-stacks.desktop
+
+install -Dm755 "${SRC}/vibed-preview/vibed_preview.py" /usr/local/bin/vibed-preview
+install -Dm644 "${SRC}/vibed-preview/vibed-preview.desktop" /usr/share/kio/servicemenus/vibed-preview.desktop
+
+install -Dm755 "${SRC}/liquid-glass-proto/main.py" /usr/local/bin/vibed-glass-proto
+install -Dm755 "${SRC}/theme/vibed_autotheme.py" /usr/local/bin/vibed-autotheme
+
+chmod +x /usr/local/bin/vibed-nvidia-offer || true
+
+# 13. Auto Time-of-Day Dynamic Theme (systemd user unit + timer)
+mkdir -p /etc/systemd/user /etc/systemd/user/timers.target.wants
+cat > /etc/systemd/user/vibed-autotheme.service <<'EOF'
+[Unit]
+Description=Vibed OS Auto Light/Dark Theme & Dynamic Wallpaper
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/vibed-autotheme
+EOF
+
+cat > /etc/systemd/user/vibed-autotheme.timer <<'EOF'
+[Unit]
+Description=Run Vibed OS Auto Theme every 30 minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=30min
+Unit=vibed-autotheme.service
+
+[Install]
+WantedBy=timers.target
+EOF
+ln -sf /etc/systemd/user/vibed-autotheme.timer /etc/systemd/user/timers.target.wants/vibed-autotheme.timer
+
+# 14. Autostart Welcome Wizard & NVIDIA Detector
+mkdir -p /etc/xdg/autostart
+cat > /etc/xdg/autostart/vibed-welcome.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed OS Welcome
+Exec=/usr/local/bin/vibed-welcome --autostart
+Icon=vibed-logo
+Terminal=false
+OnlyShowIn=KDE;
+EOF
+
+cat > /etc/xdg/autostart/vibed-nvidia-offer.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed OS NVIDIA Check
+Exec=/usr/local/bin/vibed-nvidia-offer --autostart
+Terminal=false
+OnlyShowIn=KDE;
+EOF
+
+# 15. Plasma 6.3 default layout script (Top Menu Bar + Floating Dock)
+mkdir -p /usr/share/plasma/layout-templates/org.vibed.desktop.defaultPanel/contents
+cp -f "${SRC}/plasma-widgets/layout.js" /usr/share/plasma/layout-templates/org.vibed.desktop.defaultPanel/contents/layout.js
+cat > /usr/share/plasma/layout-templates/org.vibed.desktop.defaultPanel/metadata.json <<'EOF'
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "Vibed OS Project" }],
+        "Id": "org.vibed.desktop.defaultPanel",
+        "License": "MIT",
+        "Name": "Vibed OS Default Layout"
+    }
+}
+EOF
+
+# 16. Build & install custom KWin 6.3 Liquid Glass C++ effect
+if [ -f "${SRC}/kwin-liquid-glass/CMakeLists.txt" ]; then
+    echo "[Vibed OS] Building KWin 6.3 Liquid Glass effect..."
+    mkdir -p /tmp/build-liquidglass
+    if cmake -S "${SRC}/kwin-liquid-glass" -B /tmp/build-liquidglass -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
+        && cmake --build /tmp/build-liquidglass \
+        && cmake --install /tmp/build-liquidglass; then
+        echo "[Vibed OS] Liquid Glass KWin effect built and installed successfully."
+    else
+        echo "[Vibed OS][WARN] Liquid Glass KWin plugin build failed; Plasma will fall back to built-in blur." >&2
+    fi
+    rm -rf /tmp/build-liquidglass
+fi
+
+# 17. Enable Flathub remote for KDE Discover
+if command -v flatpak >/dev/null 2>&1; then
+    flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
+fi
+
+# 18. Enable desktop & hardware services
+systemctl enable NetworkManager bluetooth cups power-profiles-daemon avahi-daemon sddm || true
+
+# 19. Update desktop & icon caches
+update-desktop-database /usr/share/applications || true
+gtk-update-icon-cache -f /usr/share/icons/VibedIcons 2>/dev/null || true
+
+# 20. Clean staged source copy
+rm -rf "${SRC}"

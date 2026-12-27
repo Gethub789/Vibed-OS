@@ -1,0 +1,12 @@
+[Icon Theme]
+Name=VibedIcons
+Comment=Original glassy rounded squircle icons for Vibed OS apps
+Inherits=breeze-dark,hicolor
+Directories=scalable/apps
+
+[scalable/apps]
+Size=128
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=Applications

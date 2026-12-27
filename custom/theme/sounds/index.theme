@@ -1,0 +1,7 @@
+[Sound Theme]
+Name=Vibed Glass
+Comment=Calm, original synthesized chimes for Vibed OS
+Directories=stereo
+
+[stereo]
+OutputProfile=stereo

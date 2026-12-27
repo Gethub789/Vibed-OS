@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Active rounded window frame (9-piece Aurorae grid) -->
+  <g id="decoration-topleft"><rect x="0" y="0" width="24" height="36" rx="14" ry="14" fill="#0f172a" fill-opacity="0.92"/><rect x="0.5" y="0.5" width="23.5" height="35.5" rx="13.5" fill="none" stroke="#ffffff" stroke-opacity="0.18"/></g>
+  <g id="decoration-top"><rect x="24" y="0" width="72" height="36" fill="#0f172a" fill-opacity="0.92"/><line x1="24" y1="0.5" x2="96" y2="0.5" stroke="#ffffff" stroke-opacity="0.18"/></g>
+  <g id="decoration-topright"><rect x="96" y="0" width="24" height="36" rx="14" ry="14" fill="#0f172a" fill-opacity="0.92"/><rect x="96" y="0.5" width="23.5" height="35.5" rx="13.5" fill="none" stroke="#ffffff" stroke-opacity="0.18"/></g>
+  <g id="decoration-left"><rect x="0" y="36" width="2" height="60" fill="#0f172a" fill-opacity="0.92"/><line x1="0.5" y1="36" x2="0.5" y2="96" stroke="#ffffff" stroke-opacity="0.14"/></g>
+  <g id="decoration-center"><rect x="24" y="36" width="72" height="60" fill="#0f172a" fill-opacity="0.92"/></g>
+  <g id="decoration-right"><rect x="118" y="36" width="2" height="60" fill="#0f172a" fill-opacity="0.92"/><line x1="119.5" y1="36" x2="119.5" y2="96" stroke="#ffffff" stroke-opacity="0.14"/></g>
+  <g id="decoration-bottomleft"><rect x="0" y="96" width="24" height="24" rx="14" ry="14" fill="#0f172a" fill-opacity="0.92"/></g>
+  <g id="decoration-bottom"><rect x="24" y="96" width="72" height="24" fill="#0f172a" fill-opacity="0.92"/><line x1="24" y1="119.5" x2="96" y2="119.5" stroke="#ffffff" stroke-opacity="0.12"/></g>
+  <g id="decoration-bottomright"><rect x="96" y="96" width="24" height="24" rx="14" ry="14" fill="#0f172a" fill-opacity="0.92"/></g>
+</svg>

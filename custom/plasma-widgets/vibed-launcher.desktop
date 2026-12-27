@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Launcher
+GenericName=Application Grid
+Comment=Browse and launch installed applications
+Exec=/usr/local/bin/vibed-launcher
+Icon=vibed-launcher
+Terminal=false
+Categories=Utility;

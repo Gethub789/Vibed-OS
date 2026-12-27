@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Vibed Sheets
+GenericName=Spreadsheets
+Comment=Analyze data and budgets (powered by LibreOffice Calc)
+Exec=libreoffice --calc %U
+Icon=libreoffice-calc
+Terminal=false
+Categories=Office;Spreadsheet;

@@ -1,0 +1,24 @@
+/* Vibed OS — Calm, rounded, minimal Firefox ESR theme */
+:root {
+  --toolbar-bgcolor: #0f172a !important;
+  --lwt-accent-color: #0b1120 !important;
+  --tab-border-radius: 10px !important;
+}
+#nav-bar {
+  background: rgba(15, 23, 42, 0.92) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 4px 8px !important;
+}
+#urlbar-background {
+  border-radius: 12px !important;
+  background: rgba(30, 41, 59, 0.90) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+.tab-background {
+  border-radius: 10px !important;
+  margin-block: 4px !important;
+}
+.tab-background[selected="true"] {
+  background: rgba(56, 189, 248, 0.22) !important;
+  border: 1px solid rgba(125, 211, 252, 0.35) !important;
+}

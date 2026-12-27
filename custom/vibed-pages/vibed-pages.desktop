@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Vibed Pages
+GenericName=Document Editor
+Comment=Create polished documents (powered by LibreOffice Writer)
+Exec=libreoffice --writer %U
+Icon=libreoffice-writer
+Terminal=false
+Categories=Office;WordProcessor;

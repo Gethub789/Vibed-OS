@@ -1,0 +1,10 @@
+[SddmGreeterTheme]
+Name=Vibed Glass
+Description=Glassy minimal login screen for Vibed OS
+Author=Vibed OS Project
+License=MIT
+Type=qt-quick
+Version=0.1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6

@@ -1,0 +1,5 @@
+[Libinput]
+NaturalScroll=true
+TapToClick=true
+DisableWhileTyping=true
+PointerAcceleration=0.2

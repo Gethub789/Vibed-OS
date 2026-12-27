@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Vibed Glass
+Description=Original minimal Liquid Glass boot splash for Vibed OS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/vibed
+ScriptFile=/usr/share/plymouth/themes/vibed/vibed.script

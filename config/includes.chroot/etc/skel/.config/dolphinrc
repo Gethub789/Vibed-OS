@@ -1,0 +1,13 @@
+[General]
+ShowFullPath=true
+Version=202
+ViewPropsTimestamp=2026,1,1,0,0,0
+
+[IconsMode]
+PreviewSize=96
+
+[PreviewSettings]
+Plugins=ffmpegthumbs,imagethumbnail,jpegthumbnail,svgthumbnail,pdfthumbnail
+
+[DetailsMode]
+PreviewSize=22

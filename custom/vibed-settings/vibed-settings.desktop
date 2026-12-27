@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Vibed Settings
+GenericName=System Settings
+Comment=Configure Vibed OS appearance, Liquid Glass, accessibility, and hardware
+Exec=/usr/local/bin/vibed-settings
+Icon=preferences-system
+Terminal=false
+Categories=Settings;DesktopSettings;Qt;KDE;
+StartupWMClass=vibed-settings

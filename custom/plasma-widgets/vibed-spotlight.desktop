@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Spotlight
+GenericName=Universal Search
+Comment=Search apps, files, math, and the web (Super+Space)
+Exec=/usr/local/bin/vibed-spotlight
+Icon=vibed-spotlight
+Terminal=false
+Categories=Utility;

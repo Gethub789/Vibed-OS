@@ -1,0 +1,20 @@
+# Calamares offline installer + Btrfs & LUKS encryption support
+calamares
+calamares-settings-debian
+btrfs-progs
+dosfstools
+e2fsprogs
+cryptsetup
+cryptsetup-initramfs
+lvm2
+parted
+squashfs-tools
+rsync
+efibootmgr
+grub-efi-amd64
+grub-efi-amd64-signed
+shim-signed
+grub-pc-bin
+# Btrfs timeline snapshot management
+snapper
+btrfs-assistant

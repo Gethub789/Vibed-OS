@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Category": "Appearance",
+        "Description": "Real-time Liquid Glass GPU refraction, frosted Dual-Kawase blur, chromatic aberration, pointer specular highlights, and automatic fallback tiers for Vibed OS.",
+        "EnabledByDefault": true,
+        "Id": "liquidglass",
+        "License": "GPL-2.0-or-later",
+        "Name": "Vibed Liquid Glass"
+    },
+    "X-KDE-ConfigModule": "kwin_liquidglass_config",
+    "X-KDE-Ordering": 50
+}

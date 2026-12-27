@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Control Center
+GenericName=Quick Controls
+Comment=Wi-Fi, Bluetooth, Sound, Display, Liquid Glass, and Power toggles
+Exec=/usr/local/bin/vibed-control-center
+Icon=vibed-control-center
+Terminal=false
+Categories=Settings;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Vibed Notes
+GenericName=Notes & Reminders
+Comment=Minimal glassy notes and checkable reminders
+Exec=/usr/local/bin/vibed-notes
+Icon=vibed-notes
+Terminal=false
+Categories=Utility;Office;

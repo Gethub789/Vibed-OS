@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=VibeTime
+GenericName=Video & Voice Calls
+Comment=Free local P2P video calls with VibeTime codes or Jitsi Meet
+Exec=/usr/local/bin/vibetime
+Icon=camera-video
+Terminal=false
+Categories=Network;VideoConference;AudioVideo;
+StartupWMClass=vibed-vibetime

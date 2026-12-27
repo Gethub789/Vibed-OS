@@ -1,0 +1,7 @@
+[Greeter][Wallpaper][org.kde.image][General]
+Image=file:///usr/share/wallpapers/VibedGlass/contents/images/dark.svg
+
+[Daemon]
+Autolock=true
+Timeout=10
+LockOnResume=true

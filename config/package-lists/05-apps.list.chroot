@@ -1,0 +1,48 @@
+# Vibed OS Curated Applications (all verified in Debian 13 "trixie")
+# Files, Editor, Terminal
+dolphin
+dolphin-plugins
+konsole
+kate
+
+# Browser & App Store
+firefox-esr
+plasma-discover
+plasma-discover-backend-flatpak
+flatpak
+
+# Vibed Pages / Sheets / Slides (LibreOffice 25.2, simplified theme)
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-kf6
+libreoffice-style-colibre
+
+# Communications (per user choices: Thunderbird + NeoChat)
+thunderbird
+neochat
+
+# Notes & Reminders
+basket
+
+# Media & Creation
+okular
+gwenview
+digikam
+elisa
+haruna
+vlc
+kamoso
+krecorder
+
+# Utilities
+marble
+kweather
+kclock
+kcalc
+kde-spectacle
+keepassxc-full
+kdeconnect
+kcolorchooser
+krdc
+ark

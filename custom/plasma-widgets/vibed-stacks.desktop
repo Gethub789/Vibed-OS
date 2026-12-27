@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Stacks
+GenericName=Desktop File Stacks
+Comment=Quick-preview fan of Downloads, Documents, and Pictures
+Exec=/usr/local/bin/vibed-stacks
+Icon=vibed-stacks
+Terminal=false
+Categories=Utility;

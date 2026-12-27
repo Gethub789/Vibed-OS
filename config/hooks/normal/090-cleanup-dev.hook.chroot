@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+
+# Remove build-only dev headers/compilers to keep ISO compact (set VIBED_KEEP_DEV=1 to retain)
+if [ "${VIBED_KEEP_DEV:-0}" != "1" ]; then
+    echo "[Vibed OS] Pruning build-only development packages..."
+    apt-get purge -y \
+        kwin-dev qt6-base-dev qt6-declarative-dev qt6-tools-dev \
+        libkf6config-dev libkf6coreaddons-dev libkf6windowsystem-dev \
+        libkf6i18n-dev libepoxy-dev libgl-dev \
+        cmake extra-cmake-modules ninja-build || true
+    apt-get autoremove -y || true
+    apt-get clean || true
+fi

@@ -1,0 +1,7 @@
+syslinux
+isolinux
+syslinux-common
+grub-efi-amd64-signed
+shim-signed
+mtools
+xorriso

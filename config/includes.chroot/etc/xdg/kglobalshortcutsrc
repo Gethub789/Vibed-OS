@@ -1,0 +1,10 @@
+[org.kde.krunner.desktop]
+_launch=Alt+Space\tSearch,Alt+Space\tSearch,KRunner
+
+[vibed-spotlight.desktop]
+_launch=Meta+Space,Meta+Space,Vibed Spotlight
+
+[kwin]
+Overview=Meta+W\tMeta+Tab,Meta+W,Toggle Overview
+Switch One Desktop to the Right=Ctrl+Alt+Right,Ctrl+Alt+Right,Switch One Desktop to the Right
+Switch One Desktop to the Left=Ctrl+Alt+Left,Ctrl+Alt+Left,Switch One Desktop to the Left

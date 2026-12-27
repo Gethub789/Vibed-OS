@@ -1,0 +1,36 @@
+# live-build generated artifacts
+.build/
+binary/
+binary.contents
+binary.files
+binary.modified_timestamps
+binary.packages
+binary.zsync
+cache/
+chroot/
+chroot.files
+chroot.packages.install
+chroot.packages.live
+local/
+auto/
+build.log
+*.iso
+*.sha256
+SHA256SUMS
+releases/*.iso
+releases/*.sha256
+releases/SHA256SUMS
+*.qcow2
+*.raw
+*.fd
+OVMF_VARS*.fd
+
+# C++ / Qt build directories
+custom/**/build/
+*.o
+*.so
+
+# OS / Editor
+.DS_Store
+__pycache__/
+*.pyc

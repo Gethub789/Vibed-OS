@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 16" width="60" height="16">
+  <g id="active-center" transform="translate(1,1)">
+    <circle cx="7" cy="7" r="6" fill="#28c840" stroke="#1aab29" stroke-width="0.7"/>
+  </g>
+  <g id="hover-center" transform="translate(16,1)">
+    <circle cx="7" cy="7" r="6" fill="#28c840" stroke="#1aab29" stroke-width="0.7"/>
+    <path d="M4.5 9.5 L9.5 4.5 M6 4.5 H9.5 V8" fill="none" stroke="#004d0a" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="pressed-center" transform="translate(31,1)">
+    <circle cx="7" cy="7" r="6" fill="#1aab29" stroke="#117a1c" stroke-width="0.7"/>
+    <path d="M4.5 9.5 L9.5 4.5 M6 4.5 H9.5 V8" fill="none" stroke="#002b05" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="inactive-center" transform="translate(46,1)">
+    <circle cx="7" cy="7" r="6" fill="#475569" stroke="#334155" stroke-width="0.6"/>
+  </g>
+</svg>

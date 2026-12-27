@@ -1,0 +1,16 @@
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DisablePocket": true,
+    "OverrideFirstRunPage": "",
+    "Homepage": {
+      "StartPage": "homepage"
+    },
+    "SearchSuggestEnabled": true,
+    "EnableTrackingProtection": {
+      "Value": true,
+      "Cryptomining": true,
+      "Fingerprinting": true
+    }
+  }
+}

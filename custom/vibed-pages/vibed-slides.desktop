@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Vibed Slides
+GenericName=Presentations
+Comment=Design clean presentations (powered by LibreOffice Impress)
+Exec=libreoffice --impress %U
+Icon=libreoffice-impress
+Terminal=false
+Categories=Office;Presentation;
