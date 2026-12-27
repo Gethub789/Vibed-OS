@@ -1,0 +1,45 @@
+name: Build Vibed OS ISO
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL
+          df -h
+
+      - name: Build ISO in Debian trixie
+        run: |
+          docker run --rm --privileged \
+            -v "$PWD:/work" \
+            -w /work \
+            debian:trixie \
+            bash -c '
+              set -euo pipefail
+              apt-get update
+              DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+                live-build debootstrap squashfs-tools xorriso \
+                dosfstools mtools syslinux isolinux grub-pc-bin grub-efi-amd64-bin \
+                shim-signed grub-efi-amd64-signed ca-certificates
+              chmod +x ./build.sh
+              ./build.sh
+            '
+
+      - name: Upload ISO release files
+        uses: actions/upload-artifact@v4
+        with:
+          name: vibed-os-amd64-iso
+          path: |
+            releases/*.iso
+            releases/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14

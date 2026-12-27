@@ -30,6 +30,21 @@ A calm, fluid, glassy desktop Linux distribution built on **Debian 13 ("trixie")
 
 ---
 
+## Build
+
+Use one build entry point. On a Debian 13 (`trixie`) amd64 host or VM:
+
+```bash
+cd /path/to/Vibed-OS
+./build.sh
+```
+
+The script elevates itself when needed and creates the ISO/checksum under `releases/`.
+Do not invoke Docker or live-build subcommands separately for a normal build. See
+`MASTERPROMPT.md` for the complete project and release requirements.
+
+---
+
 ## Licensing
 
 All custom branding, icons, wallpapers, sounds, and code are original or openly licensed. No Apple or Pear assets or trademarks are included. See `LICENSES.md`.

@@ -7,7 +7,7 @@ set -euo pipefail
 VIBED_VERSION="${VIBED_VERSION:-0.1.0}"
 ARCH="amd64"
 DIST="trixie"
-BUILD_DIR="$(pwd)"
+BUILD_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RELEASE_DIR="${BUILD_DIR}/releases"
 ISO_NAME="${RELEASE_DIR}/vibed-os-${VIBED_VERSION}-${ARCH}.hybrid.iso"
 LOG_FILE="${TMPDIR:-/tmp}/vibed-os-build-${VIBED_VERSION}-$$.log"
@@ -24,20 +24,18 @@ check_host() {
        ! grep -Eq '^VERSION_CODENAME=trixie$' "${os_release}"; then
         die "build.sh must be run inside Debian 13 (trixie), not the current host."
     fi
-    if [[ "$(id -u)" -ne 0 ]]; then
-        die "Please run as root (e.g., sudo ./build.sh)."
-    fi
+    local missing=()
+    local cmd
     for cmd in lb debootstrap mksquashfs xorriso; do
-        if ! command -v "$cmd" >/dev/null 2>&1; then
-            echo "[INFO] Missing '$cmd'. Installing live-build prerequisites..."
-            apt-get update
-            apt-get install -y --no-install-recommends \
-                live-build debootstrap squashfs-tools xorriso \
-                dosfstools mtools syslinux isolinux grub-pc-bin grub-efi-amd64-bin \
-                shim-signed grub-efi-amd64-signed ca-certificates
-            break
-        fi
+        command -v "$cmd" >/dev/null 2>&1 || missing+=("$cmd")
     done
+    if ((${#missing[@]})); then
+        apt-get update
+        apt-get install -y --no-install-recommends \
+            live-build debootstrap squashfs-tools xorriso \
+            dosfstools mtools syslinux isolinux grub-pc-bin grub-efi-amd64-bin \
+            shim-signed grub-efi-amd64-signed ca-certificates
+    fi
 }
 
 sync_auto_config() {
@@ -76,6 +74,15 @@ cleanup_on_exit() {
 }
 
 main() {
+    if [[ "$(id -u)" -ne 0 ]]; then
+        if command -v sudo >/dev/null 2>&1; then
+            if [[ -n "${SUDO_ASKPASS:-}" ]]; then
+                exec sudo -A "${BASH_SOURCE[0]}" "$@"
+            fi
+            exec sudo "${BASH_SOURCE[0]}" "$@"
+        fi
+        die "Root privileges are required; install sudo or run this script as root."
+    fi
     check_host
     mkdir -p "${RELEASE_DIR}"
     echo "=== Building Vibed OS ${VIBED_VERSION} (${DIST}/${ARCH}) ===" | tee "${LOG_FILE}"
