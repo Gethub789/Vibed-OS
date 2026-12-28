@@ -2,8 +2,8 @@
 
 - Done: Stage 0 — `tools/check.sh` is the single trixie/container check, install-hook plugin build failures are fatal, and the latest Actions run passed.
 - Repository pass: central theme tuning, stock-blur/KWin defaults, package optimization and skip notes have been added; the latest Visual implementation compile Actions run passed.
-- Current: Stage 1.1 — stock/trixie KWin 6.3.6 blur source identified; separate plugin-ID fork remains to be implemented and compared.
-- Next: Stage 1.1 — fork/adapt the stock KWin blur effect under a separate plugin ID and compile without visual changes.
+- Current: Stage 1.2 — stock/trixie blur fork vendored and built; runtime loading is next and requires a trixie graphical session/VM.
+- Next: Stage 1.2 — install/load Vibed stock blur and Liquid Glass plugins in a real trixie Wayland session, then capture KWin activation logs.
 
 ## Stage 0.3
 
@@ -15,6 +15,9 @@
 - [x] Debian trixie 6.3.6 KWin source obtained via `apt-get source kwin`.
 - [x] Stock blur plugin source and licence/header reviewed for a separate plugin fork.
 - [x] Fork builds with no visual change.
+
+Stage 1.1 is Built, untested in CI runtime; the trixie container build is
+verified. Runtime loading remains untested.
 
 ## Repository pass completed
 
