@@ -1,0 +1,36 @@
+name: Visual implementation compile
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  debian-trixie-effect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile Liquid Glass effect in Debian trixie
+        run: |
+          docker run --rm \
+            -v "$PWD:/work" \
+            -w /work \
+            debian:trixie \
+            bash -euo pipefail -c '
+              export DEBIAN_FRONTEND=noninteractive
+              apt-get update
+              apt-get install -y ca-certificates
+              if [ -f /etc/apt/sources.list.d/debian.sources ]; then
+                sed -i "s/^Types: deb$/Types: deb deb-src/" /etc/apt/sources.list.d/debian.sources
+              else
+                echo "deb-src http://deb.debian.org/debian trixie main contrib non-free non-free-firmware" >> /etc/apt/sources.list
+                echo "deb-src http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware" >> /etc/apt/sources.list
+              fi
+              apt-get update
+              apt-get build-dep -y kwin
+              apt-get install -y kwin-dev extra-cmake-modules build-essential cmake ninja-build pkg-config wayland-protocols glslang-tools
+              cmake -S custom/kwin-liquid-glass -B /tmp/vibed-liquidglass-build -G Ninja -DCMAKE_BUILD_TYPE=Release
+              cmake --build /tmp/vibed-liquidglass-build --verbose
+              glslangValidator -S frag custom/kwin-liquid-glass/shaders/liquidglass.frag
+            '

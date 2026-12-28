@@ -16,6 +16,9 @@ uniform float uBlurAmount;         // 0.0 .. 1.0 (default 0.65)
 uniform float uTintAmount;         // 0.0 .. 1.0 (default 0.25)
 uniform float uOpacity;            // 0.0 .. 1.0 (default 0.92)
 uniform vec3 uTintColor;           // RGB tint color (e.g. light blue or slate)
+uniform float uBezel;              // Curved bezel width in px
+uniform float uThickness;          // Glass slab thickness
+uniform float uFrost;              // Sharp/blur mix
 uniform int uTier;                 // 0 = Full Liquid Glass, 1 = Plain Blur, 2 = Solid
 uniform float uReduceMotion;       // 0.0 = normal, 1.0 = reduced
 
@@ -33,6 +36,27 @@ vec2 rectNormal(vec2 p, vec2 halfSize, float r) {
     vec2 n = vec2(dx, dy);
     float len = length(n);
     return len > 1e-4 ? n / len : vec2(0.0, 0.0);
+}
+
+// Apple-style convex squircle bezel cross-section:
+// f(0) is the outer edge and f(1) is the flat interior.
+float convexSquircle(float x) {
+    x = clamp(x, 0.0, 1.0);
+    return pow(max(1.0 - pow(1.0 - x, 4.0), 0.0), 0.25);
+}
+
+float squircleSlope(float x) {
+    float eps = 0.0025;
+    float xm = max(x - eps, 0.0);
+    float xp = min(x + eps, 1.0);
+    return (convexSquircle(xp) - convexSquircle(xm)) / max(xp - xm, 0.0001);
+}
+
+// Orthogonal incident rays, n1=air, n2=glass, single Snell refraction.
+float refractedAngle(float incidentAngle) {
+    float n1 = 1.0;
+    float n2 = 1.5;
+    return asin(clamp((n1 / n2) * sin(incidentAngle), -1.0, 1.0));
 }
 
 void main() {
@@ -64,20 +88,26 @@ void main() {
     if (uTier == 1) {
         vec3 sharp = texture(uBackground, vTexCoord).rgb;
         vec3 blurred = texture(uBlurred, vTexCoord).rgb;
-        vec3 frosted = mix(sharp, blurred, uBlurAmount);
+        vec3 frosted = mix(sharp, blurred, clamp(uFrost + uBlurAmount, 0.0, 1.0));
         vec3 tinted = mix(frosted, uTintColor, uTintAmount);
         float rim = smoothstep(-2.0, 0.0, d) * 0.18;
         fragColor = vec4(tinted + rim, uOpacity);
         return;
     }
 
-    // Tier 0: Full Liquid Glass (refraction + edge lensing + chromatic aberration + specular)
-    float edgeBand = smoothstep(-34.0, 0.0, d);
+    // Tier 0: Full Liquid Glass (Snell refraction + edge lensing + chromatic aberration + specular)
+    float bezelWidth = uBezel;
+    float bezelPosition = clamp((-d) / bezelWidth, 0.0, 1.0);
     vec2 normal = rectNormal(local, halfSize, uCornerRadius);
 
-    // Curved meniscus lensing profile (strongest near glass rim)
-    float lens = edgeBand * edgeBand * uRefractionStrength;
-    vec2 refractOffset = normal * (lens * 28.0) / uResolution;
+    // Numerically differentiate the convex squircle and refract against its surface normal.
+    float derivative = squircleSlope(bezelPosition);
+    vec2 surfaceNormal = normalize(vec2(-derivative, 1.0));
+    float incidentAngle = atan(abs(surfaceNormal.x), surfaceNormal.y);
+    float transmittedAngle = refractedAngle(incidentAngle);
+    float profile = 1.0 - convexSquircle(bezelPosition);
+    float lens = smoothstep(-bezelWidth, 0.0, d) * profile * uRefractionStrength;
+    vec2 refractOffset = normal * (transmittedAngle * lens * uThickness) / uResolution;
 
     // Slight RGB chromatic aberration along curved edge
     float ca = lens * 4.5 / max(uResolution.x, 1.0);
@@ -97,7 +127,7 @@ void main() {
     );
 
     // Frosted glass mix
-    vec3 glass = mix(sharpSample, blurSample, uBlurAmount);
+    vec3 glass = mix(sharpSample, blurSample, clamp(uFrost + uBlurAmount, 0.0, 1.0));
 
     // Adaptive luminance-clamped tint so text remains readable over any background
     float luma = dot(glass, vec3(0.2126, 0.7152, 0.0722));

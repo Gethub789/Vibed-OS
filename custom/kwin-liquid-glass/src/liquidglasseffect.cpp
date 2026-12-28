@@ -6,6 +6,9 @@
 #include <KSharedConfig>
 #include <QDBusInterface>
 #include <QDBusReply>
+#include <QFile>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QStandardPaths>
 #include <QVector2D>
 #include <QVector3D>
@@ -90,17 +93,35 @@ void LiquidGlassEffect::readPowerProfile()
 
 void LiquidGlassEffect::reconfigure(ReconfigureFlags /*flags*/)
 {
+    QFile themeFile(QStringLiteral("/usr/share/vibed/theme/vibed-theme.json"));
+    if (themeFile.open(QIODevice::ReadOnly)) {
+        const QJsonObject root = QJsonDocument::fromJson(themeFile.readAll()).object();
+        const QJsonObject glass = root.value(QStringLiteral("liquidGlass")).toObject();
+        const QJsonObject motion = root.value(QStringLiteral("motion")).toObject();
+        m_cornerRadius = static_cast<float>(glass.value(QStringLiteral("defaultRadius")).toDouble(m_cornerRadius));
+        m_tintAmount = static_cast<float>(glass.value(QStringLiteral("tintAmount")).toDouble(m_tintAmount));
+        m_bezel = static_cast<float>(glass.value(QStringLiteral("bezel")).toDouble(m_bezel));
+        m_thickness = static_cast<float>(glass.value(QStringLiteral("thickness")).toDouble(m_thickness));
+        m_frost = static_cast<float>(glass.value(QStringLiteral("frost")).toDouble(m_frost));
+        m_reduceMotion = motion.value(QStringLiteral("reduceMotion")).toBool(m_reduceMotion);
+        m_reduceTransparency = motion.value(QStringLiteral("reduceTransparency")).toBool(m_reduceTransparency);
+    }
+
     const KConfigGroup cfg = KSharedConfig::openConfig(QStringLiteral("kwinrc"))
                                  ->group(QStringLiteral("Effect-liquidglass"));
 
-    m_refractionStrength = static_cast<float>(cfg.readEntry("RefractionStrength", 0.35));
+    m_refractionStrength = static_cast<float>(cfg.readEntry("RefractionStrength",
+                                                           1.0 / 1.5));
     m_blurAmount = static_cast<float>(cfg.readEntry("BlurAmount", 0.65));
-    m_tintAmount = static_cast<float>(cfg.readEntry("TintAmount", 0.25));
+    m_tintAmount = static_cast<float>(cfg.readEntry("TintAmount", m_tintAmount));
     m_opacity = static_cast<float>(cfg.readEntry("Opacity", 0.92));
-    m_cornerRadius = static_cast<float>(cfg.readEntry("CornerRadius", 18.0));
+    m_cornerRadius = static_cast<float>(cfg.readEntry("CornerRadius", m_cornerRadius));
+    m_bezel = static_cast<float>(cfg.readEntry("Bezel", m_bezel));
+    m_thickness = static_cast<float>(cfg.readEntry("Thickness", m_thickness));
+    m_frost = static_cast<float>(cfg.readEntry("Frost", m_frost));
     m_tintColor = cfg.readEntry("TintColor", QColor(15, 23, 42));
-    m_reduceTransparency = cfg.readEntry("ReduceTransparency", false);
-    m_reduceMotion = cfg.readEntry("ReduceMotion", false);
+    m_reduceTransparency = cfg.readEntry("ReduceTransparency", m_reduceTransparency);
+    m_reduceMotion = cfg.readEntry("ReduceMotion", m_reduceMotion);
 
     readPowerProfile();
 }
@@ -170,6 +191,9 @@ void LiquidGlassEffect::paintWindow(const RenderTarget &renderTarget,
         m_compositeShader->setUniform("uBlurAmount", m_blurAmount);
         m_compositeShader->setUniform("uTintAmount", m_tintAmount);
         m_compositeShader->setUniform("uOpacity", m_opacity);
+        m_compositeShader->setUniform("uBezel", m_bezel);
+        m_compositeShader->setUniform("uThickness", m_thickness);
+        m_compositeShader->setUniform("uFrost", m_frost);
         m_compositeShader->setUniform("uTintColor",
             QVector3D(m_tintColor.redF(), m_tintColor.greenF(), m_tintColor.blueF()));
         m_compositeShader->setUniform("uTier", tier);

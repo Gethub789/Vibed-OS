@@ -59,6 +59,9 @@ private:
     float m_tintAmount = 0.25f;
     float m_opacity = 0.92f;
     float m_cornerRadius = 18.0f;
+    float m_bezel = 24.0f;
+    float m_thickness = 40.0f;
+    float m_frost = 0.25f;
     QColor m_tintColor = QColor(15, 23, 42);
     bool m_reduceTransparency = false;
     bool m_reduceMotion = false;

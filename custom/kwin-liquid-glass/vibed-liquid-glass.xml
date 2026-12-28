@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<protocol name="vibed_liquid_glass">
+  <copyright>
+    Copyright 2026 Vibed OS
+  </copyright>
+  <interface name="vibed_liquid_glass_manager" version="1">
+    <description summary="declare native Liquid Glass regions for Wayland surfaces"/>
+    <request name="declare_region">
+      <description summary="declare a glass region"/>
+      <arg name="surface" type="object" interface="wl_surface"/>
+      <arg name="style" type="uint" summary="0 clear, 1 tinted"/>
+      <arg name="shape" type="uint" summary="0 rounded rectangle, 1 capsule"/>
+      <arg name="radius" type="fixed"/>
+      <arg name="bezel" type="fixed"/>
+      <arg name="thickness" type="fixed"/>
+      <arg name="pressed" type="uint"/>
+    </request>
+  </interface>
+</protocol>
