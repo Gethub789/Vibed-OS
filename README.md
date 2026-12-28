@@ -30,7 +30,7 @@ A calm, fluid, glassy desktop Linux distribution built on **Debian 13 ("trixie")
 
 ---
 
-## Build
+## Build (Not needed, check releases)
 
 Use one build entry point. On a Debian 13 (`trixie`) amd64 host or VM:
 
