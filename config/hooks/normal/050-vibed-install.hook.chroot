@@ -25,6 +25,7 @@ install -Dm644 "${SRC}/theme/vibed-menu-logo.svg" /usr/share/pixmaps/vibed-menu-
 mkdir -p /etc/calamares/branding/vibed
 install -Dm644 "${SRC}/theme/vibed-logo.svg" /etc/calamares/branding/vibed/logo.svg
 install -Dm644 "${SRC}/theme/vibed-logo.svg" /etc/calamares/branding/vibed/welcome.svg
+install -Dm644 "${SRC}/theme/vibed-theme.json" /usr/share/vibed/theme/vibed-theme.json
 
 # 3. Dynamic Wallpapers (Dawn / Day / Sunset / Night / Light)
 mkdir -p /usr/share/wallpapers/VibedGlass/contents/images
@@ -35,7 +36,7 @@ install -Dm644 "${SRC}/theme/wallpapers/vibed-glass-dawn.svg" /usr/share/wallpap
 install -Dm644 "${SRC}/theme/wallpapers/vibed-glass-day.svg" /usr/share/wallpapers/VibedGlass/contents/images/day.svg
 install -Dm644 "${SRC}/theme/wallpapers/vibed-glass-sunset.svg" /usr/share/wallpapers/VibedGlass/contents/images/sunset.svg
 
-# 4. Original Icon Theme (inherits breeze-dark)
+# 4. Original Icon Theme
 mkdir -p /usr/share/icons/VibedIcons
 cp -r "${SRC}/theme/icons/VibedIcons/"* /usr/share/icons/VibedIcons/
 
@@ -141,11 +142,389 @@ install -Dm644 "${SRC}/plasma-widgets/vibed-menu.desktop" /usr/share/application
 install -Dm755 "${SRC}/plasma-widgets/vibed_system_profiler.py" /usr/local/bin/vibed-system-profiler
 install -Dm644 "${SRC}/plasma-widgets/vibed-system-profiler.desktop" /usr/share/applications/vibed-system-profiler.desktop
 
+install -Dm755 "${SRC}/plasma-widgets/vibed_widgets.py" /usr/local/bin/vibed-widgets
+install -Dm644 "${SRC}/plasma-widgets/vibed-widgets.desktop" /usr/share/applications/vibed-widgets.desktop
+
 install -Dm755 "${SRC}/vibed-preview/vibed_preview.py" /usr/local/bin/vibed-preview
 install -Dm644 "${SRC}/vibed-preview/vibed-preview.desktop" /usr/share/kio/servicemenus/vibed-preview.desktop
 
 install -Dm755 "${SRC}/liquid-glass-proto/main.py" /usr/local/bin/vibed-glass-proto
 install -Dm755 "${SRC}/theme/vibed_autotheme.py" /usr/local/bin/vibed-autotheme
+
+# Renamed application aliases are intentionally disabled: Vibed OS provides
+# native entries for its own apps elsewhere and must not masquerade as package aliases.
+: <<'VIBED_ALIASES_REMOVED'
+mkdir -p /usr/share/applications/vibed
+cat > /usr/share/applications/vibed/vibed-browser.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Browser
+Exec=firefox-esr
+Icon=firefox-esr
+Categories=Network;WebBrowser;
+EOF
+cat > /usr/share/applications/vibed/vibed-mail.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Mail
+Exec=thunderbird
+Icon=thunderbird
+Categories=Network;Email;
+EOF
+cat > /usr/share/applications/vibed/vibed-calendar.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Calendar
+Exec=thunderbird
+Icon=calendar
+Categories=Office;Calendar;
+EOF
+cat > /usr/share/applications/vibed/vibed-contacts.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Contacts
+Exec=thunderbird
+Icon=office-address-book
+Categories=Office;ContactManagement;
+EOF
+cat > /usr/share/applications/vibed/vibed-messages.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Messages
+Exec=neochat
+Icon=org.kde.neochat
+Categories=Network;InstantMessaging;
+EOF
+cat > /usr/share/applications/vibed/vibed-notes.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Notes
+Exec=/usr/local/bin/vibed-notes
+Icon=vibed-notes
+Categories=Office;Utility;
+EOF
+cat > /usr/share/applications/vibed/vibed-reminders.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Reminders
+Exec=basket
+Icon=basket
+Categories=Office;
+EOF
+cat > /usr/share/applications/vibed/vibed-photos.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Photos
+Exec=digikam
+Icon=digikam
+Categories=Graphics;Photography;
+EOF
+cat > /usr/share/applications/vibed/vibed-music.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Music
+Exec=elisa
+Icon=elisa
+Categories=AudioVideo;Audio;
+EOF
+cat > /usr/share/applications/vibed/vibed-video.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Video
+Exec=haruna
+Icon=haruna
+Categories=AudioVideo;Video;
+EOF
+cat > /usr/share/applications/vibed/vibed-tv.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed TV
+Exec=vlc
+Icon=vlc
+Categories=AudioVideo;
+EOF
+cat > /usr/share/applications/vibed/vibed-weather.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Weather
+Exec=kweather
+Icon=kweather
+Categories=Utility;
+EOF
+cat > /usr/share/applications/vibed/vibed-maps.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Maps
+Exec=marble
+Icon=marble
+Categories=Utility;Maps;
+EOF
+cat > /usr/share/applications/vibed/vibed-clock.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Clock
+Exec=kclock
+Icon=kclock
+Categories=Utility;Clock;
+EOF
+cat > /usr/share/applications/vibed/vibed-calculator.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Calculator
+Exec=kcalc
+Icon=kcalc
+Categories=Utility;Calculator;
+EOF
+cat > /usr/share/applications/vibed/vibed-preview.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Preview
+Exec=/usr/local/bin/vibed-preview
+Icon=vibed-preview
+Categories=Graphics;
+EOF
+cat > /usr/share/applications/vibed/vibed-camera.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Camera
+Exec=kamoso
+Icon=kamoso
+Categories=AudioVideo;
+EOF
+cat > /usr/share/applications/vibed/vibed-phone.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Phone
+Exec=kdeconnect-app
+Icon=kdeconnect
+Categories=Network;
+EOF
+cat > /usr/share/applications/vibed/vibed-terminal.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Terminal
+Exec=konsole
+Icon=utilities-terminal
+Categories=System;TerminalEmulator;
+EOF
+cat > /usr/share/applications/vibed/vibed-files.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Files
+Exec=dolphin
+Icon=system-file-manager
+Categories=System;FileManager;
+EOF
+cat > /usr/share/applications/vibed/vibed-activity.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Activity
+Exec=plasma-systemmonitor
+Icon=utilities-system-monitor
+Categories=System;Monitor;
+EOF
+cat > /usr/share/applications/vibed/vibed-system-information.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed System Information
+Exec=kinfocenter
+Icon=hwinfo
+Categories=System;
+EOF
+cat > /usr/share/applications/vibed/vibed-screenshot.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Screenshot
+Exec=spectacle
+Icon=spectacle
+Categories=Utility;
+EOF
+cat > /usr/share/applications/vibed/vibed-recorder.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Recorder
+Exec=spectacle
+Icon=spectacle
+Categories=Utility;
+EOF
+cat > /usr/share/applications/vibed/vibed-archive.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Archive
+Exec=ark
+Icon=ark
+Categories=Utility;Archiving;
+EOF
+cat > /usr/share/applications/vibed/vibed-podcasts.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Podcasts
+Exec=vlc
+Icon=vlc
+Categories=AudioVideo;Audio;
+EOF
+cat > /usr/share/applications/vibed/vibed-books.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Books
+Exec=okular
+Icon=okular
+Categories=Office;
+EOF
+cat > /usr/share/applications/vibed/vibed-news.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed News
+Exec=firefox-esr
+Icon=firefox-esr
+Categories=Network;
+EOF
+cat > /usr/share/applications/vibed/vibed-stocks.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Stocks
+Exec=firefox-esr
+Icon=firefox-esr
+Categories=Network;
+EOF
+cat > /usr/share/applications/vibed/vibed-journal.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Journal
+Exec=/usr/local/bin/vibed-notes
+Icon=vibed-notes
+Categories=Office;
+EOF
+cat > /usr/share/applications/vibed/vibed-voice-memos.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Voice Memos
+Exec=krecorder
+Icon=org.kde.krecorder
+Categories=AudioVideo;Audio;
+EOF
+cat > /usr/share/applications/vibed/vibed-translate.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Translate
+Exec=firefox-esr
+Icon=firefox-esr
+Categories=Utility;
+EOF
+cat > /usr/share/applications/vibed/vibed-dictionary.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Dictionary
+Exec=khelpcenter
+Icon=help-browser
+Categories=Utility;
+EOF
+cat > /usr/share/applications/vibed/vibed-font-book.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Font Book
+Exec=kfontview
+Icon=preferences-desktop-font
+Categories=Utility;
+EOF
+cat > /usr/share/applications/vibed/vibed-passwords.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Passwords
+Exec=keepassxc
+Icon=keepassxc
+Categories=Utility;Security;
+EOF
+cat > /usr/share/applications/vibed/vibed-automation.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Automation
+Exec=kate
+Icon=kate
+Categories=Utility;
+EOF
+cat > /usr/share/applications/vibed/vibed-app-store.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed App Store
+Exec=plasma-discover
+Icon=plasmadiscover
+Categories=System;
+EOF
+cat > /usr/share/applications/vibed/vibed-games.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Games
+Exec=plasma-discover
+Icon=applications-games
+Categories=Game;
+EOF
+cat > /usr/share/applications/vibed/vibed-tips.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Tips
+Exec=khelpcenter
+Icon=help-browser
+Categories=Documentation;
+EOF
+cat > /usr/share/applications/vibed/vibed-help.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Help
+Exec=khelpcenter
+Icon=help-browser
+Categories=Documentation;
+EOF
+cat > /usr/share/applications/vibed/vibed-text-editor.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Text Editor
+Exec=kate
+Icon=kate
+Categories=Utility;TextEditor;
+EOF
+cat > /usr/share/applications/vibed/vibed-freeform.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Freeform
+Exec=krita
+Icon=krita
+Categories=Graphics;
+EOF
+cat > /usr/share/applications/vibed/vibed-movie-editor.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Movie Editor
+Exec=kdenlive
+Icon=kdenlive
+Categories=AudioVideo;Video;
+EOF
+cat > /usr/share/applications/vibed/vibed-music-studio.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Music Studio
+Exec=audacity
+Icon=audacity
+Categories=AudioVideo;Audio;
+EOF
+cat > /usr/share/applications/vibed/vibed-disk-utility.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Disk Utility
+Exec=partitionmanager
+Icon=partitionmanager
+Categories=System;
+EOF
+cat > /usr/share/applications/vibed/vibed-color-meter.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Vibed Colour Meter
+Exec=kcolorchooser
+Icon=kcolorchooser
+Categories=Utility;
+EOF
+cp -f /usr/share/applications/vibed/*.desktop /usr/share/applications/
+VIBED_ALIASES_REMOVED
 
 chmod +x /usr/local/bin/vibed-nvidia-offer || true
 
@@ -173,6 +552,24 @@ Unit=vibed-autotheme.service
 WantedBy=timers.target
 EOF
 ln -sf /etc/systemd/user/vibed-autotheme.timer /etc/systemd/user/timers.target.wants/vibed-autotheme.timer
+
+# Security defaults: firewall enabled, KDE/Wayland continuation and sharing remain opt-in.
+if command -v ufw >/dev/null 2>&1; then
+    ufw --force reset >/dev/null 2>&1 || true
+    ufw default deny incoming
+    ufw default allow outgoing
+    ufw --force enable
+fi
+
+mkdir -p /etc/polkit-1/rules.d
+cat > /etc/polkit-1/rules.d/50-vibed-camera-microphone.rules <<'EOF'
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.devicekit.disks2.modify" ||
+        action.id == "org.freedesktop.Flatpak.app-install") {
+        return subject.active ? polkit.Result.AUTH_ADMIN_KEEP : polkit.Result.NOT_HANDLED;
+    }
+});
+EOF
 
 # 14. Autostart Welcome Wizard & NVIDIA Detector
 mkdir -p /etc/xdg/autostart
