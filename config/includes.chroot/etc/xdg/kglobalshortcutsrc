@@ -8,3 +8,25 @@ _launch=Meta+Space,Meta+Space,Vibed Spotlight
 Overview=Meta+W\tMeta+Tab,Meta+W,Toggle Overview
 Switch One Desktop to the Right=Ctrl+Alt+Right,Ctrl+Alt+Right,Switch One Desktop to the Right
 Switch One Desktop to the Left=Ctrl+Alt+Left,Ctrl+Alt+Left,Switch One Desktop to the Left
+Switch to Next Window=Alt+F6\tMeta+Tab,Alt+F6\tMeta+Tab,Switch to Next Window
+Expose=Ctrl+Up\tMeta+Up,Ctrl+Up,Expose
+Kill Window=Ctrl+Alt+Escape,Ctrl+Alt+Escape,Kill Window
+Switch to Next Desktop=Meta+Right,Meta+Right,Switch to Next Desktop
+Switch to Previous Desktop=Meta+Left,Meta+Left,Switch to Previous Desktop
+Show Desktop Grid=Ctrl+F8,Ctrl+F8,Show Desktop Grid
+Toggle Present Windows=Ctrl+F9,Ctrl+F9,Toggle Present Windows
+Toggle Window on All Desktops=Meta+Shift+A,Meta+Shift+A,Toggle Window on All Desktops
+Show Desktop=Meta+D,Meta+D,Show Desktop
+Window Quick Tile Left=Meta+Left,Meta+Left,Quick Tile Left
+Window Quick Tile Right=Meta+Right,Meta+Right,Quick Tile Right
+Window Quick Tile Top=Meta+Up,Meta+Up,Quick Tile Top
+Window Quick Tile Bottom=Meta+Down,Meta+Down,Quick Tile Bottom
+
+[services][vibed-control-center.desktop]
+_launch=Meta+C,Meta+C,Open Vibed Control Center
+
+[services][vibed-launcher.desktop]
+_launch=Meta+A,Meta+A,Open Vibed Launcher
+
+[services][vibed-settings.desktop]
+_launch=Meta+Comma,Meta+Comma,Open Vibed Settings

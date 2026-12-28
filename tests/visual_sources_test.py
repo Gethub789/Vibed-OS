@@ -34,6 +34,8 @@ def test_shell_sources():
     assert 'dock.height = 68' in layout
     assert 'tasks.writeConfig("iconSize", 52)' in layout
     assert 'tasks.writeConfig("iconSpacing", 6)' in layout
+    assert '"applications:vibed-stacks.desktop"' in layout
+    assert '"applications:vibed-downloads.desktop"' not in layout
 
     hook = (ROOT / "config/hooks/normal/050-vibed-install.hook.chroot").read_text()
     assert ": <<'VIBED_ALIASES_REMOVED'" in hook

@@ -26,3 +26,6 @@
 - Added repository skip/runtime notes for graphical proof, proprietary Apple
   features, full native app parity, shared toolkit adoption and hardware
   accessibility/continuity.
+- Dock layout now uses the native Vibed Stacks entry instead of a missing
+  downloads alias.
+- Added additional desktop/window shortcuts for desktop reveal and tiling.

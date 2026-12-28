@@ -56,7 +56,7 @@ tasks.writeConfig("launchers", [
     "applications:org.kde.discover.desktop",
     "applications:org.kde.konsole.desktop",
     "applications:vibed-settings.desktop",
-    "applications:vibed-downloads.desktop",
+    "applications:vibed-stacks.desktop",
     "applications:trash.desktop"
 ]);
 tasks.writeConfig("iconSpacing", 6);
