@@ -36,6 +36,9 @@ def test_shell_sources():
     hook = (ROOT / "config/hooks/normal/050-vibed-install.hook.chroot").read_text()
     assert ": <<'VIBED_ALIASES_REMOVED'" in hook
     assert "VIBED_ALIASES_REMOVED" in hook
+    assert "Liquid Glass KWin plugin build failed; Plasma will fall back" not in hook
+    assert 'test -f "${SRC}/kwin-liquid-glass/CMakeLists.txt"' in hook
+    assert "cmake --install /tmp/build-liquidglass" in hook
 
     kdeglobals = (ROOT / "config/includes.chroot/etc/xdg/kdeglobals").read_text()
     assert "breeze" not in kdeglobals.lower()

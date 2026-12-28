@@ -607,18 +607,17 @@ cat > /usr/share/plasma/layout-templates/org.vibed.desktop.defaultPanel/metadata
 EOF
 
 # 16. Build & install custom KWin 6.3 Liquid Glass C++ effect
-if [ -f "${SRC}/kwin-liquid-glass/CMakeLists.txt" ]; then
-    echo "[Vibed OS] Building KWin 6.3 Liquid Glass effect..."
-    mkdir -p /tmp/build-liquidglass
-    if cmake -S "${SRC}/kwin-liquid-glass" -B /tmp/build-liquidglass -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
-        && cmake --build /tmp/build-liquidglass \
-        && cmake --install /tmp/build-liquidglass; then
-        echo "[Vibed OS] Liquid Glass KWin effect built and installed successfully."
-    else
-        echo "[Vibed OS][WARN] Liquid Glass KWin plugin build failed; Plasma will fall back to built-in blur." >&2
-    fi
-    rm -rf /tmp/build-liquidglass
-fi
+test -f "${SRC}/kwin-liquid-glass/CMakeLists.txt" || {
+    echo "[Vibed OS][ERROR] Liquid Glass CMakeLists.txt is missing." >&2
+    exit 1
+}
+echo "[Vibed OS] Building KWin 6.3 Liquid Glass effect..."
+mkdir -p /tmp/build-liquidglass
+cmake -S "${SRC}/kwin-liquid-glass" -B /tmp/build-liquidglass -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+cmake --build /tmp/build-liquidglass
+cmake --install /tmp/build-liquidglass
+rm -rf /tmp/build-liquidglass
+echo "[Vibed OS] Liquid Glass KWin effect built and installed successfully."
 
 # 17. Enable Flathub remote for KDE Discover
 if command -v flatpak >/dev/null 2>&1; then
