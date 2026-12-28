@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "liquidGlass": {
+    "bezel": 24,
+    "thickness": 40,
+    "frost": 0.25,
+    "tintAmount": 0.12,
+    "refractionIndex": 1.5,
+    "defaultRadius": 22,
+    "styles": ["clear", "tinted"]
+  },
+  "menuBar": {
+    "height": 30,
+    "solid": false,
+    "menuRadius": 12,
+    "textShadow": true
+  },
+  "dock": {
+    "bottomOffset": 8,
+    "radius": 22,
+    "iconSize": 52,
+    "iconGap": 6,
+    "magnification": 1.6,
+    "magnificationFalloff": "cosine"
+  },
+  "windows": {
+    "radiusWithToolbar": 26,
+    "radiusWithoutToolbar": 16,
+    "trafficLightSize": 14,
+    "trafficLightColors": ["#FF5F57", "#FEBC2E", "#28C840"],
+    "inactiveTrafficLight": "#8E8E93"
+  },
+  "surfaces": {
+    "notificationRadius": 12,
+    "widgetRadius": 22,
+    "lockScreenClockSize": 96,
+    "volumePopupRadius": 22,
+    "searchRadius": 22,
+    "controlCenter": {"separateTiles": true, "backingPanel": false}
+  },
+  "type": {
+    "font": "Inter",
+    "uiSize": 13,
+    "spacingGrid": 8
+  },
+  "color": {
+    "accent": "#0A84FF"
+  },
+  "motion": {
+    "springMinimumMs": 200,
+    "springMaximumMs": 400,
+    "interruptible": true,
+    "reduceMotion": false,
+    "reduceTransparency": false
+  },
+  "permissions": {
+    "cameraIndicator": true,
+    "microphoneIndicator": true
+  },
+  "pointer": {
+    "arrow": "black-with-white-outline",
+    "hangSpinWheel": "original-vibed",
+    "shakeToEnlarge": true
+  },
+  "boot": {
+    "background": "#000000",
+    "logoCentered": true,
+    "progressBarHeight": 2
+  },
+  "controls": {
+    "capsule": true,
+    "scrollbar": "thin-auto-hide",
+    "switchDragLens": true,
+    "sliderDragLens": true
+  },
+  "sounds": {
+    "theme": "VibedGlass",
+    "startup": "original",
+    "alerts": "original",
+    "emptyTrash": "original",
+    "screenshot": "original",
+    "volume": "original",
+    "charging": "original",
+    "notifications": "original"
+  }
+}
