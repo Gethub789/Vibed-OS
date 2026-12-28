@@ -27,9 +27,9 @@ jobs:
               set -euo pipefail
               apt-get update
               DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-                live-build debootstrap squashfs-tools xorriso \
-                dosfstools mtools syslinux isolinux grub-pc-bin grub-efi-amd64-bin \
-                shim-signed grub-efi-amd64-signed ca-certificates
+                live-build debootstrap apt-utils cpio bzip2 file rsync wget xz-utils fdisk e2fsprogs \
+                squashfs-tools xorriso dosfstools mtools syslinux syslinux-common syslinux-utils \
+                isolinux grub-pc-bin grub-efi-amd64-bin shim-signed grub-efi-amd64-signed ca-certificates
               chmod +x ./build.sh
               ./build.sh
             '

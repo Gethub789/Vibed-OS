@@ -56,7 +56,7 @@ def reconfigure_kwin() -> None:
 
 
 class SettingsWindow(QMainWindow):
-    def __init__(self):
+    def __init__(self, initial_page: str | None = None):
         super().__init__()
         self.setWindowTitle("Vibed Settings")
         self.resize(920, 610)
@@ -158,6 +158,13 @@ class SettingsWindow(QMainWindow):
 
         self.sidebar.currentRowChanged.connect(self.pages.setCurrentIndex)
         self.sidebar.setCurrentRow(0)
+        if initial_page:
+            matches = [
+                i for i, name in enumerate(self.page_names)
+                if initial_page.lower() in name.lower()
+            ]
+            if matches:
+                self.sidebar.setCurrentRow(matches[0])
 
     def _filter_sidebar(self, text: str):
         ql = text.strip().lower()
@@ -283,6 +290,7 @@ class SettingsWindow(QMainWindow):
         l = QVBoxLayout(w)
         l.addWidget(QLabel("<h2>Vibed OS 0.1.0 (Glass)</h2>"))
         l.addWidget(QLabel("<i>Built on vibes. Runs on Debian 13 (\"trixie\").</i>"))
+        l.addWidget(QLabel("<b>Made by James with Vibes.</b>"))
         l.addWidget(QLabel(
             "Desktop: KDE Plasma 6.3 (Wayland)\n"
             "Installer: Calamares 3.3.14 (Offline / LUKS / Btrfs)\n"
@@ -296,7 +304,12 @@ class SettingsWindow(QMainWindow):
 
 def main() -> int:
     app = QApplication(sys.argv)
-    win = SettingsWindow()
+    initial_page = None
+    if "--page" in sys.argv:
+        index = sys.argv.index("--page")
+        if index + 1 < len(sys.argv):
+            initial_page = sys.argv[index + 1]
+    win = SettingsWindow(initial_page)
     win.show()
     return app.exec()
 

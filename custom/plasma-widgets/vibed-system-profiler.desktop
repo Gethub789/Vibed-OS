@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Vibed System Profiler
+Comment=View hardware and Vibed OS information
+Exec=/usr/local/bin/vibed-system-profiler
+Icon=vibed-logo
+Terminal=false
+Categories=System;

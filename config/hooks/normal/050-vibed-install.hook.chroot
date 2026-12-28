@@ -16,10 +16,12 @@ ID_LIKE=debian
 HOME_URL="https://github.com/vibed-os/vibed-os"
 SUPPORT_URL="https://github.com/vibed-os/vibed-os/issues"
 BUG_REPORT_URL="https://github.com/vibed-os/vibed-os/issues"
+VIBED_MADE_BY="James with Vibes"
 EOF
 
 # 2. Logos & Calamares Branding
 install -Dm644 "${SRC}/theme/vibed-logo.svg" /usr/share/pixmaps/vibed-logo.svg
+install -Dm644 "${SRC}/theme/vibed-menu-logo.svg" /usr/share/pixmaps/vibed-menu-logo.svg
 mkdir -p /etc/calamares/branding/vibed
 install -Dm644 "${SRC}/theme/vibed-logo.svg" /etc/calamares/branding/vibed/logo.svg
 install -Dm644 "${SRC}/theme/vibed-logo.svg" /etc/calamares/branding/vibed/welcome.svg
@@ -132,6 +134,12 @@ install -Dm644 "${SRC}/plasma-widgets/vibed-launcher.desktop" /usr/share/applica
 
 install -Dm755 "${SRC}/plasma-widgets/vibed_stacks.py" /usr/local/bin/vibed-stacks
 install -Dm644 "${SRC}/plasma-widgets/vibed-stacks.desktop" /usr/share/applications/vibed-stacks.desktop
+
+install -Dm755 "${SRC}/plasma-widgets/vibed_menu.py" /usr/local/bin/vibed-menu
+install -Dm644 "${SRC}/plasma-widgets/vibed-menu.desktop" /usr/share/applications/vibed-menu.desktop
+
+install -Dm755 "${SRC}/plasma-widgets/vibed_system_profiler.py" /usr/local/bin/vibed-system-profiler
+install -Dm644 "${SRC}/plasma-widgets/vibed-system-profiler.desktop" /usr/share/applications/vibed-system-profiler.desktop
 
 install -Dm755 "${SRC}/vibed-preview/vibed_preview.py" /usr/local/bin/vibed-preview
 install -Dm644 "${SRC}/vibed-preview/vibed-preview.desktop" /usr/share/kio/servicemenus/vibed-preview.desktop

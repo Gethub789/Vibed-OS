@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Vibe
+Comment=Open the Vibe system menu
+Exec=/usr/local/bin/vibed-menu
+Icon=/usr/share/pixmaps/vibed-menu-logo.svg
+Terminal=false
+Categories=System;

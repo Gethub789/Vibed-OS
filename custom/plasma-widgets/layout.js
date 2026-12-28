@@ -8,9 +8,9 @@ topBar.height = 28;
 topBar.floating = false;
 topBar.hiding = "none";
 
-var vibedMenu = topBar.addWidget("org.kde.plasma.kickoff");
+var vibedMenu = topBar.addWidget("org.kde.plasma.quicklaunch");
 vibedMenu.currentConfigGroup = ["General"];
-vibedMenu.writeConfig("icon", "/usr/share/pixmaps/vibed-logo.svg");
+vibedMenu.writeConfig("launcherUrls", ["file:///usr/share/applications/vibed-menu.desktop"]);
 
 topBar.addWidget("org.kde.plasma.appmenu");
 topBar.addWidget("org.kde.plasma.panelspacer");

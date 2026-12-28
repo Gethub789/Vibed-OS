@@ -26,15 +26,19 @@ check_host() {
     fi
     local missing=()
     local cmd
-    for cmd in lb debootstrap mksquashfs xorriso; do
+    for cmd in lb debootstrap mksquashfs xorriso apt-ftparchive grub-mkimage isohybrid; do
         command -v "$cmd" >/dev/null 2>&1 || missing+=("$cmd")
+    done
+    local pkg
+    for pkg in apt-utils syslinux-common syslinux-utils isolinux; do
+        dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q 'install ok installed' || missing+=("$pkg")
     done
     if ((${#missing[@]})); then
         apt-get update
         apt-get install -y --no-install-recommends \
-            live-build debootstrap squashfs-tools xorriso \
-            dosfstools mtools syslinux isolinux grub-pc-bin grub-efi-amd64-bin \
-            shim-signed grub-efi-amd64-signed ca-certificates
+            live-build debootstrap apt-utils cpio bzip2 file rsync wget xz-utils fdisk e2fsprogs \
+            squashfs-tools xorriso dosfstools mtools syslinux syslinux-common syslinux-utils \
+            isolinux grub-pc-bin grub-efi-amd64-bin shim-signed grub-efi-amd64-signed ca-certificates
     fi
 }
 
