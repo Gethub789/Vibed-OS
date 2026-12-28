@@ -33,6 +33,7 @@ jobs:
               apt-get update
               apt-get build-dep -y kwin
               apt-get install -y kwin-dev extra-cmake-modules build-essential cmake ninja-build pkg-config wayland-protocols glslang-tools
+              rg -n "paintWindow\\(" /usr/include /usr/lib/*/cmake/KWin 2>/dev/null | grep -E "effect|Effect|kwin" | head -40 || true
               cmake -S custom/kwin-liquid-glass -B /tmp/vibed-liquidglass-build -G Ninja -DCMAKE_BUILD_TYPE=Release
               cmake --build /tmp/vibed-liquidglass-build --verbose
               glslangValidator -S frag custom/kwin-liquid-glass/shaders/liquidglass.frag
