@@ -174,7 +174,7 @@ void LiquidGlassEffect::paintWindow(const RenderTarget &renderTarget,
                                     const RenderViewport &viewport,
                                     EffectWindow *window,
                                     int mask,
-                                    const QRegion &region,
+                                    QRegion region,
                                     WindowPaintData &data)
 {
     if (shouldApplyGlass(window) && m_compositeShader && m_compositeShader->isValid()) {

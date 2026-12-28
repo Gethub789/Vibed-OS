@@ -36,7 +36,7 @@ public:
                      const RenderViewport &viewport,
                      EffectWindow *window,
                      int mask,
-                     const QRegion &region,
+                     QRegion region,
                      WindowPaintData &data) override;
     bool isActive() const override;
     int requestedEffectChainPosition() const override { return 40; }
