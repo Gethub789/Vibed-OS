@@ -4,6 +4,7 @@ ButtonsOnLeft=XIA
 ButtonsOnRight=
 library=org.kde.kwin.aurorae
 theme=__aurorae__svg__VibedGlass
+Animations=true
 
 [Plugins]
 liquidglassEnabled=true
@@ -11,6 +12,19 @@ blurEnabled=true
 slidingpopupsEnabled=true
 overviewEnabled=true
 zoomEnabled=true
+
+[Effect-liquidglass]
+RefractionStrength=0.666667
+BlurAmount=0.65
+TintAmount=0.12
+Opacity=0.92
+CornerRadius=22
+Bezel=24
+Thickness=40
+Frost=0.25
+TintColor=15,23,42
+ReduceTransparency=false
+ReduceMotion=false
 
 [Effect-overview]
 BorderActivate=9
@@ -26,3 +40,11 @@ Placement=Centered
 
 [Wayland]
 EnablePrimarySelection=true
+
+[Desktops]
+Number=6
+Rows=2
+
+[Effect-zoom]
+InitialZoom=1
+ZoomFactor=1.2
