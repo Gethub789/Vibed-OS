@@ -1,10 +1,16 @@
 # Vibed OS visual implementation progress
 
-- Done: Stage 0.1–0.2 — `tools/check.sh` is the single trixie/container check and completed successfully locally.
-- Current: Stage 0.3 — make the install hook fail if the KWin liquid-glass plugin build fails.
+- Done: Stage 0 — `tools/check.sh` is the single trixie/container check, install-hook plugin build failures are fatal, and the latest Actions run passed.
+- Current: Stage 1.1 — stock/trixie KWin 6.3.6 blur source identified; separate plugin-ID fork remains to be implemented and compared.
 - Next: Stage 1.1 — fork/adapt the stock KWin blur effect under a separate plugin ID and compile without visual changes.
 
 ## Stage 0.3
 
-- [ ] Install hook returns failure when the liquid-glass CMake/build/install sequence fails.
-- [ ] Hook has no success-shaped fallback for a missing or failed plugin.
+- [x] Install hook returns failure when the liquid-glass CMake/build/install sequence fails.
+- [x] Hook has no success-shaped fallback for a missing or failed plugin.
+
+## Stage 1.1
+
+- [x] Debian trixie 6.3.6 KWin source obtained via `apt-get source kwin`.
+- [ ] Stock blur plugin source and licence/header reviewed for a separate plugin fork.
+- [ ] Fork builds with no visual change.
