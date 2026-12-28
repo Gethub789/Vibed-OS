@@ -39,6 +39,7 @@ jobs:
               sed -n '1,260p' /usr/include/kwin/effect/offscreeneffect.h 2>/dev/null | grep -n -A12 -B12 "paintWindow" || true
               bash -n build.sh config/hooks/normal/050-vibed-install.hook.chroot
               find custom -name '*.py' -print0 | xargs -0 -n1 python3 -m py_compile
+              python3 tests/visual_sources_test.py
               python3 -m json.tool custom/theme/vibed-theme.json >/dev/null
               xmllint --noout custom/kwin-liquid-glass/vibed-liquid-glass.xml
               cmake -S custom/kwin-liquid-glass -B /tmp/vibed-liquidglass-build -G Ninja -DCMAKE_BUILD_TYPE=Release

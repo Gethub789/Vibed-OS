@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+
+import configparser
+import json
+import pathlib
+
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+def test_theme():
+    theme = json.loads((ROOT / "custom/theme/vibed-theme.json").read_text())
+    glass = theme["liquidGlass"]
+    assert glass["bezel"] == 24
+    assert glass["thickness"] == 40
+    assert glass["frost"] == 0.25
+    assert glass["tintAmount"] == 0.12
+    assert glass["refractionIndex"] == 1.5
+
+    assert theme["menuBar"]["height"] == 30
+    assert theme["dock"]["iconSize"] == 52
+    assert theme["dock"]["iconGap"] == 6
+    assert theme["dock"]["magnification"] == 1.6
+    assert theme["windows"]["trafficLightSize"] == 14
+    assert theme["type"]["uiSize"] == 13
+    assert theme["color"]["accent"] == "#0A84FF"
+
+
+def test_shell_sources():
+    layout = (ROOT / "custom/plasma-widgets/layout.js").read_text()
+    assert 'topBar.height = 30' in layout
+    assert 'dock.height = 68' in layout
+    assert 'tasks.writeConfig("iconSize", 52)' in layout
+    assert 'tasks.writeConfig("iconSpacing", 6)' in layout
+
+    hook = (ROOT / "config/hooks/normal/050-vibed-install.hook.chroot").read_text()
+    assert ": <<'VIBED_ALIASES_REMOVED'" in hook
+    assert "VIBED_ALIASES_REMOVED" in hook
+
+    kdeglobals = (ROOT / "config/includes.chroot/etc/xdg/kdeglobals").read_text()
+    assert "breeze" not in kdeglobals.lower()
+
+    icon_theme = (ROOT / "custom/theme/icons/VibedIcons/index.theme").read_text()
+    assert "Inherits=breeze" not in icon_theme
+
+
+def test_desktop_config():
+    kwin = configparser.ConfigParser(interpolation=None)
+    kwin.read(ROOT / "config/includes.chroot/etc/xdg/kwinrc")
+    glass = kwin["Effect-liquidglass"]
+    assert glass["Bezel"] == "24"
+    assert glass["Thickness"] == "40"
+    assert glass["CornerRadius"] == "22"
+
+
+if __name__ == "__main__":
+    test_theme()
+    test_shell_sources()
+    test_desktop_config()
+    print("visual source tests passed")

@@ -27,3 +27,8 @@ The install hook no longer installs Vibed-named launchers that merely rename pac
 - Final visual appearance cannot be proven by CI: checkerboard/video refraction and renderer screenshots require a running graphical desktop.
 
 Resume point: 2 — shell/menu/dock/native surface implementation, followed by source checks in Actions.
+
+## Official-documentation check
+
+- Apple official macOS 26 Tahoe URL used by this repository specification did not resolve in this session (`https://www.apple.com/macos/tahoe/` returned 404).
+- Apple's official macOS 27 Golden Gate page was reachable and describes newer Liquid Glass, Siri AI, Visual Intelligence and design refinements. It cannot be treated as authoritative macOS 26 documentation; macOS 26-specific official requirements therefore remain unverified.
