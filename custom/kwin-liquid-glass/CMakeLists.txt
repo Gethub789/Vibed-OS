@@ -34,15 +34,15 @@ if(WAYLAND_SCANNER_EXECUTABLE)
         "${LIQUID_GLASS_PROTOCOL_HEADER}")
 endif()
 
-add_library(liquidglass MODULE
+add_library(vibed-liquid-glass MODULE
     src/liquidglasseffect.cpp
     src/main.cpp
     ${LIQUID_GLASS_GENERATED_SOURCES}
 )
 
-target_include_directories(liquidglass PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
+target_include_directories(vibed-liquid-glass PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
 
-target_link_libraries(liquidglass PRIVATE
+target_link_libraries(vibed-liquid-glass PRIVATE
     Qt6::Core
     Qt6::Gui
     Qt6::Widgets
@@ -54,6 +54,6 @@ target_link_libraries(liquidglass PRIVATE
     epoxy::epoxy
 )
 
-install(TARGETS liquidglass DESTINATION ${KDE_INSTALL_PLUGINDIR}/kwin/effects/plugins)
-install(FILES metadata.json DESTINATION ${KDE_INSTALL_PLUGINDIR}/kwin/effects/plugins/liquidglass)
-install(DIRECTORY shaders/ DESTINATION ${KDE_INSTALL_DATADIR}/kwin/effects/liquidglass/shaders)
+install(TARGETS vibed-liquid-glass DESTINATION ${KDE_INSTALL_PLUGINDIR}/kwin/effects/plugins)
+install(FILES metadata.json DESTINATION ${KDE_INSTALL_PLUGINDIR}/kwin/effects/plugins/vibed-liquid-glass)
+install(DIRECTORY shaders/ DESTINATION ${KDE_INSTALL_DATADIR}/kwin/effects/vibed-liquid-glass/shaders)
