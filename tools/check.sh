@@ -56,3 +56,7 @@ cmake -S custom/kwin-liquid-glass -B /tmp/vibed-liquidglass-build \
   -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build /tmp/vibed-liquidglass-build --verbose
 glslangValidator -S frag custom/kwin-liquid-glass/shaders/liquidglass.frag
+
+cmake -S custom/kwin-stock-blur-fork -B /tmp/vibed-stock-blur-build \
+  -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build /tmp/vibed-stock-blur-build --verbose

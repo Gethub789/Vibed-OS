@@ -13,8 +13,8 @@
 ## Stage 1.1
 
 - [x] Debian trixie 6.3.6 KWin source obtained via `apt-get source kwin`.
-- [ ] Stock blur plugin source and licence/header reviewed for a separate plugin fork.
-- [ ] Fork builds with no visual change.
+- [x] Stock blur plugin source and licence/header reviewed for a separate plugin fork.
+- [x] Fork builds with no visual change.
 
 ## Repository pass completed
 
