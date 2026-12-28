@@ -19,6 +19,9 @@ jobs:
             debian:trixie \
             bash -euo pipefail -c '
               export DEBIAN_FRONTEND=noninteractive
+              git config --global --add safe.directory /work
+              export LANG=C.UTF-8
+              export LC_ALL=C.UTF-8
               apt-get update
               apt-get install -y ca-certificates
               if [ -f /etc/apt/sources.list.d/debian.sources ]; then

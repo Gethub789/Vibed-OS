@@ -12,7 +12,7 @@ include(KDEInstallDirs)
 include(KDECMakeSettings)
 include(KDECompilerSettings NO_POLICY_SCOPE)
 
-find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui DBus OpenGL)
+find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui Widgets DBus OpenGL)
 find_package(KF6 6.10 REQUIRED COMPONENTS Config CoreAddons WindowSystem I18n)
 find_package(KWin REQUIRED)
 find_package(epoxy REQUIRED)
@@ -45,6 +45,7 @@ target_include_directories(liquidglass PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
 target_link_libraries(liquidglass PRIVATE
     Qt6::Core
     Qt6::Gui
+    Qt6::Widgets
     Qt6::DBus
     KF6::ConfigCore
     KF6::CoreAddons
