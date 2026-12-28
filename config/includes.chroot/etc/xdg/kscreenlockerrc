@@ -5,3 +5,8 @@ Image=file:///usr/share/wallpapers/VibedGlass/contents/images/dark.svg
 Autolock=true
 Timeout=10
 LockOnResume=true
+
+[Greeter]
+ShowMediaControls=true
+ShowUserSwitcher=true
+ShowNotifications=true

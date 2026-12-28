@@ -111,7 +111,36 @@ class SettingsWindow(QMainWindow):
         self.page_names = [
             "Appearance",
             "Liquid Glass",
+            "Account",
+            "Wi-Fi",
+            "Bluetooth",
+            "Network",
+            "VPN",
+            "Battery",
+            "General",
+            "Updates",
+            "Storage",
+            "Login Items",
+            "Accessibility",
+            "Control Center",
+            "Desktop & Dock",
             "Displays & Power",
+            "Wallpaper",
+            "Screen Saver",
+            "Notifications",
+            "Sound",
+            "Focus",
+            "Screen Time",
+            "Lock Screen",
+            "Privacy & Security",
+            "Users",
+            "Keyboard",
+            "Mouse",
+            "Trackpad",
+            "Printers",
+            "Sharing",
+            "Backup",
+            "Date & Language",
             "Network & Sound",
             "Privacy & Backups",
             "Graphics (NVIDIA)",
@@ -126,6 +155,35 @@ class SettingsWindow(QMainWindow):
 
         self._build_appearance()
         self._build_liquid_glass()
+        self._build_shortcuts_page("Account", [("Accounts", ["systemsettings", "kcm_users"])])
+        self._build_shortcuts_page("Wi-Fi", [("Wi-Fi", ["systemsettings", "kcm_networkmanagement"])])
+        self._build_shortcuts_page("Bluetooth", [("Bluetooth", ["systemsettings", "kcm_bluetooth"])])
+        self._build_shortcuts_page("Network", [("Network", ["systemsettings", "kcm_networkmanagement"])])
+        self._build_shortcuts_page("VPN", [("VPN", ["systemsettings", "kcm_vpn"])])
+        self._build_shortcuts_page("Battery", [("Power", ["systemsettings", "kcm_powerdevilprofilesconfig"])])
+        self._build_shortcuts_page("General", [("Regional & General", ["systemsettings"])])
+        self._build_shortcuts_page("Updates", [("Software Updates", ["plasma-discover", "--mode", "update"])])
+        self._build_shortcuts_page("Storage", [("Storage", ["systemsettings", "kcm_kscreen"])])
+        self._build_shortcuts_page("Login Items", [("Startup & Autostart", ["systemsettings", "kcm_autostart"])])
+        self._build_shortcuts_page("Accessibility", [("Accessibility", ["systemsettings", "kcm_access"])])
+        self._build_shortcuts_page("Control Center", [("Control Center", ["vibed-control-center"])])
+        self._build_shortcuts_page("Desktop & Dock", [("Desktop & Dock", ["systemsettings", "kcm_panel"])])
+        self._build_shortcuts_page("Wallpaper", [("Wallpaper", ["systemsettings", "kcm_desktop"])])
+        self._build_shortcuts_page("Screen Saver", [("Screen Saver", ["systemsettings", "kcm_screenlocker"])])
+        self._build_shortcuts_page("Notifications", [("Notifications", ["systemsettings", "kcm_notifications"])])
+        self._build_shortcuts_page("Sound", [("Sound", ["systemsettings", "kcm_pulseaudio"])])
+        self._build_shortcuts_page("Focus", [("Focus", ["systemsettings", "kcm_notifications"])])
+        self._build_shortcuts_page("Screen Time", [("Screen Time", ["systemsettings"])])
+        self._build_shortcuts_page("Lock Screen", [("Lock Screen", ["systemsettings", "kcm_screenlocker"])])
+        self._build_shortcuts_page("Privacy & Security", [("Privacy & Security", ["systemsettings"])])
+        self._build_shortcuts_page("Users", [("Users", ["systemsettings", "kcm_users"])])
+        self._build_shortcuts_page("Keyboard", [("Keyboard", ["systemsettings", "kcm_keyboard"])])
+        self._build_shortcuts_page("Mouse", [("Mouse", ["systemsettings", "kcm_mouse"])])
+        self._build_shortcuts_page("Trackpad", [("Trackpad", ["systemsettings", "kcm_touchpad"])])
+        self._build_shortcuts_page("Printers", [("Printers", ["systemsettings", "kcm_printer_manager"])])
+        self._build_shortcuts_page("Sharing", [("Sharing", ["systemsettings", "kcm_krfb"])])
+        self._build_shortcuts_page("Backup", [("Backup", ["btrfs-assistant"])])
+        self._build_shortcuts_page("Date & Language", [("Date & Language", ["systemsettings", "kcm_clock"])])
         self._build_shortcuts_page(
             "Displays & Power",
             [
@@ -223,14 +281,18 @@ class SettingsWindow(QMainWindow):
 
         sliders = {}
         for key, label, default in [
-            ("RefractionStrength", "Refraction Strength", 35),
+            ("RefractionStrength", "Refraction Strength", 67),
             ("BlurAmount", "Frosted Blur", 65),
-            ("TintAmount", "Tint Intensity", 25),
+            ("TintAmount", "Tint Intensity", 12),
             ("Opacity", "Surface Opacity", 92),
+            ("Bezel", "Bezel Width", 24),
+            ("Thickness", "Glass Thickness", 40),
+            ("Frost", "Frost Amount", 25),
+            ("CornerRadius", "Corner Radius", 22),
         ]:
             l.addWidget(QLabel(label))
             s = QSlider(Qt.Orientation.Horizontal)
-            s.setRange(0, 100)
+            s.setRange(0, 100 if key not in ("Bezel", "Thickness", "CornerRadius") else 80)
             s.setValue(default)
             sliders[key] = s
             l.addWidget(s)
@@ -247,7 +309,10 @@ class SettingsWindow(QMainWindow):
 
         def apply_glass():
             for key, s in sliders.items():
-                kwriteconfig("kwinrc", "Effect-liquidglass", key, f"{s.value() / 100.0:.2f}")
+                if key in ("Bezel", "Thickness", "CornerRadius"):
+                    kwriteconfig("kwinrc", "Effect-liquidglass", key, str(s.value()))
+                else:
+                    kwriteconfig("kwinrc", "Effect-liquidglass", key, f"{s.value() / 100.0:.2f}")
             kwriteconfig("kwinrc", "Effect-liquidglass", "ReduceTransparency", str(reduce_tx.isChecked()).lower())
             kwriteconfig("kwinrc", "Effect-liquidglass", "ReduceMotion", str(reduce_motion.isChecked()).lower())
             reconfigure_kwin()

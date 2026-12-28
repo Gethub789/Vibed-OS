@@ -60,14 +60,14 @@ class ControlCenter(QMainWindow):
             QWidget#card {
                 background: rgba(15, 23, 42, 218);
                 border: 1px solid rgba(255, 255, 255, 58);
-                border-radius: 22px;
+                border-radius: 26px;
                 color: #f8fafc;
                 font-family: Inter, sans-serif;
             }
             QPushButton {
                 background: rgba(255, 255, 255, 26);
                 border: 1px solid rgba(255, 255, 255, 36);
-                border-radius: 14px;
+                border-radius: 26px;
                 padding: 10px 12px;
                 color: #f8fafc;
                 font-weight: 600;

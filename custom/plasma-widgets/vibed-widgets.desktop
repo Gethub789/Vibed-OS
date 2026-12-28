@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Widgets
+GenericName=Desktop Widgets
+Comment=Weather, photos, news, time, sunrise, battery and connected devices
+Exec=/usr/local/bin/vibed-widgets
+Icon=vibed-control-center
+Terminal=false
+Categories=Utility;

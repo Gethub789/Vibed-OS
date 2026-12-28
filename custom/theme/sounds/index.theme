@@ -5,3 +5,5 @@ Directories=stereo
 
 [stereo]
 OutputProfile=stereo
+DesktopLogin=startup.wav
+DesktopLogout=trash.wav

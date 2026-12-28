@@ -23,26 +23,26 @@ def run_shell(command):
 def main():
     app = QApplication(sys.argv)
     menu = QMenu()
-    menu.setTitle("Vibe")
+    menu.setTitle("Vibed")
     menu.setStyleSheet("""
         QMenu {
-            background: rgba(24, 24, 27, 242);
+            background: rgba(20, 24, 34, 236);
             color: #fafafa;
             border: 1px solid rgba(255,255,255,45);
             border-radius: 12px;
-            padding: 6px;
+            padding: 8px;
             min-width: 280px;
         }
-        QMenu::item { padding: 7px 24px 7px 18px; border-radius: 7px; }
+        QMenu::item { padding: 8px 24px 8px 18px; border-radius: 8px; }
         QMenu::item:selected { background: #2563eb; }
         QMenu::separator { height: 1px; background: rgba(255,255,255,35); margin: 5px 8px; }
     """)
 
-    menu.addAction("About This Vibe").triggered.connect(
+    menu.addAction("About Vibed OS").triggered.connect(
         lambda: launch(["/usr/local/bin/vibed-settings", "--page", "About"])
     )
     menu.addSeparator()
-    menu.addAction("System Settings…").triggered.connect(
+    menu.addAction("Settings…").triggered.connect(
         lambda: launch(["systemsettings"])
     )
     menu.addAction("App Store").triggered.connect(
@@ -66,6 +66,9 @@ def main():
     )
     menu.addAction("Control Center").triggered.connect(
         lambda: launch(["/usr/local/bin/vibed-control-center"])
+    )
+    menu.addAction("Widgets").triggered.connect(
+        lambda: launch(["/usr/local/bin/vibed-widgets"])
     )
     menu.addSeparator()
     menu.addAction("Force Quit…").triggered.connect(

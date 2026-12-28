@@ -3,3 +3,11 @@ NaturalScroll=true
 TapToClick=true
 DisableWhileTyping=true
 PointerAcceleration=0.2
+
+[Mouse]
+NaturalScroll=true
+
+[Touchpad]
+NaturalScroll=true
+TapToClick=true
+DisableWhileTyping=true

@@ -66,7 +66,25 @@ def main():
         (0.00, 0.22, 340.0, 0.30),
         (0.06, 0.26, 220.0, 0.25),
     ])
-    print(f"Generated 6 original Vibed OS chimes in {out}")
+    write_tone(out / "volume.wav", [
+        (0.00, 0.10, 740.0, 0.22),
+    ])
+    write_tone(out / "charging.wav", [
+        (0.00, 0.22, 523.25, 0.30),
+        (0.11, 0.32, 659.25, 0.28),
+        (0.22, 0.42, 783.99, 0.24),
+    ])
+    write_tone(out / "alert.wav", [
+        (0.00, 0.20, 440.0, 0.32),
+        (0.24, 0.20, 440.0, 0.32),
+    ])
+    write_tone(out / "startup.wav", [
+        (0.00, 1.2, 261.63, 0.35),
+        (0.12, 1.2, 329.63, 0.30),
+        (0.24, 1.3, 392.00, 0.28),
+        (0.38, 1.6, 587.33, 0.24),
+    ])
+    print(f"Generated original Vibed OS chimes in {out}")
 
 
 if __name__ == "__main__":

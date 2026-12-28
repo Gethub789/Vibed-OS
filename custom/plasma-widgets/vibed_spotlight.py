@@ -95,7 +95,7 @@ class Spotlight(QMainWindow):
             QWidget#card {
                 background: rgba(15, 23, 42, 224);
                 border: 1px solid rgba(255, 255, 255, 65);
-                border-radius: 22px;
+                border-radius: 26px;
                 color: #f8fafc;
             }
             QLineEdit {
@@ -113,7 +113,7 @@ class Spotlight(QMainWindow):
                 font-size: 14px;
                 padding: 6px;
             }
-            QListWidget::item { padding: 9px 12px; border-radius: 10px; }
+            QListWidget::item { padding: 9px 12px;             border-radius: 26px; }
             QListWidget::item:selected { background: rgba(56, 189, 248, 175); color: #0f172a; font-weight: 600; }
             """
         )

@@ -40,7 +40,7 @@ Rectangle {
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
             text: Qt.formatTime(root.now, "hh:mm")
-            font.pixelSize: 92
+            font.pixelSize: 96
             font.weight: Font.Bold
             color: "#f8fafc"
         }
@@ -88,7 +88,7 @@ Rectangle {
                 color: "#f8fafc"
                 horizontalAlignment: TextInput.AlignHCenter
                 background: Rectangle {
-                    radius: 12; color: "#441e293b"; border.color: "#44ffffff"
+                    radius: 16; color: "#441e293b"; border.color: "#44ffffff"
                 }
             }
 
@@ -101,7 +101,7 @@ Rectangle {
                 color: "#f8fafc"
                 horizontalAlignment: TextInput.AlignHCenter
                 background: Rectangle {
-                    radius: 12; color: "#441e293b"; border.color: "#44ffffff"
+                    radius: 16; color: "#441e293b"; border.color: "#44ffffff"
                 }
                 onAccepted: sddm.login(userField.text, passField.text, sessionModel.lastIndex)
             }
@@ -111,7 +111,7 @@ Rectangle {
                 text: "Unlock"
                 onClicked: sddm.login(userField.text, passField.text, sessionModel.lastIndex)
                 background: Rectangle {
-                    radius: 12
+                    radius: 16
                     gradient: Gradient {
                         orientation: Gradient.Horizontal
                         GradientStop { position: 0.0; color: "#38bdf8" }

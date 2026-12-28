@@ -1,0 +1,36 @@
+# Vibed OS boot menu
+desktop-image: "background.png"
+desktop-color: "#050812"
+
+title-text: " "
+title-font: "DejaVu Sans Bold 24"
+title-color: "#f8fafc"
+
+terminal-font: "DejaVu Sans Mono Regular 18"
+
++ boot_menu {
+    left = 24%
+    top = 24%
+    width = 52%
+    height = 52%
+    item_font = "DejaVu Sans Regular 22"
+    item_color = "#dbe4ef"
+    selected_item_font = "DejaVu Sans Bold 22"
+    selected_item_color = "#ffffff"
+    item_height = 48
+    item_spacing = 10
+    item_icon_space = 16
+    icon_width = 28
+    icon_height = 28
+    scrollbar = false
+}
+
++ label {
+    left = 24%
+    top = 17%
+    width = 52%
+    align = "center"
+    text = "Vibed OS"
+    font = "DejaVu Sans Bold 30"
+    color = "#ffffff"
+}

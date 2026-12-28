@@ -60,11 +60,11 @@ lb config noauto \
     --archive-areas "main contrib non-free non-free-firmware" \
     --security true \
     --updates true \
-    --apt-recommends true \
+    --apt-recommends false \
     --binary-images iso-hybrid \
     --bootloaders "syslinux,grub-efi" \
     --uefi-secure-boot auto \
-    --bootappend-live "boot=live components quiet splash hostname=vibed username=vibe locales=en_US.UTF-8 keyboard-layouts=us" \
+    --bootappend-live "boot=live components quiet splash loglevel=3 rd.systemd.show_status=0 hostname=vibed username=vibe locales=en_US.UTF-8 keyboard-layouts=us" \
     --iso-application "Vibed OS" \
     --iso-preparer "Vibed OS Builder" \
     --iso-publisher "Vibed OS Project" \
