@@ -1,0 +1,13 @@
+[General]
+ScreenReader=false
+Zoom=false
+Magnifier=false
+VoiceControl=false
+SwitchControl=false
+Captions=false
+HighContrast=false
+ColorFilters=false
+ReduceMotion=false
+ReduceTransparency=false
+LargeText=false
+OnScreenKeyboard=false
