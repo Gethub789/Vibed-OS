@@ -13,6 +13,8 @@ chroot.packages.install
 chroot.packages.live
 local/
 auto/
+!config/auto/
+!config/auto/**
 build.log
 *.iso
 *.sha256

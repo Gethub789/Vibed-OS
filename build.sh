@@ -40,9 +40,60 @@ check_host() {
 
 sync_auto_config() {
     mkdir -p "${BUILD_DIR}/auto"
-    cp -f "${BUILD_DIR}/config/auto/config" "${BUILD_DIR}/auto/config"
-    cp -f "${BUILD_DIR}/config/auto/build" "${BUILD_DIR}/auto/build"
-    cp -f "${BUILD_DIR}/config/auto/clean" "${BUILD_DIR}/auto/clean"
+    if [[ -f "${BUILD_DIR}/config/auto/config" ]]; then
+        cp -f "${BUILD_DIR}/config/auto/config" "${BUILD_DIR}/auto/config"
+    else
+        cat > "${BUILD_DIR}/auto/config" <<'EOF'
+#!/usr/bin/sh
+set -e
+
+lb config noauto \
+    --mode debian \
+    --system live \
+    --distribution trixie \
+    --architectures amd64 \
+    --linux-flavours amd64 \
+    --archive-areas "main contrib non-free non-free-firmware" \
+    --security true \
+    --updates true \
+    --apt-recommends true \
+    --binary-images iso-hybrid \
+    --bootloaders "syslinux,grub-efi" \
+    --uefi-secure-boot auto \
+    --bootappend-live "boot=live components quiet splash hostname=vibed username=vibe locales=en_US.UTF-8 keyboard-layouts=us" \
+    --iso-application "Vibed OS" \
+    --iso-preparer "Vibed OS Builder" \
+    --iso-publisher "Vibed OS Project" \
+    --iso-volume "VIBED_OS" \
+    --debian-installer false \
+    --firmware-binary true \
+    --firmware-chroot true \
+    --checksums sha256 \
+    --zsync false \
+    "${@}"
+EOF
+    fi
+    if [[ -f "${BUILD_DIR}/config/auto/build" ]]; then
+        cp -f "${BUILD_DIR}/config/auto/build" "${BUILD_DIR}/auto/build"
+    else
+        cat > "${BUILD_DIR}/auto/build" <<'EOF'
+#!/usr/bin/sh
+set -e
+
+lb build noauto "${@}" 2>&1
+EOF
+    fi
+    if [[ -f "${BUILD_DIR}/config/auto/clean" ]]; then
+        cp -f "${BUILD_DIR}/config/auto/clean" "${BUILD_DIR}/auto/clean"
+    else
+        cat > "${BUILD_DIR}/auto/clean" <<'EOF'
+#!/usr/bin/sh
+set -e
+
+lb clean noauto "${@}"
+rm -f config/binary config/bootstrap config/chroot config/common config/source
+EOF
+    fi
     chmod +x "${BUILD_DIR}/auto/config" "${BUILD_DIR}/auto/build" "${BUILD_DIR}/auto/clean"
     for hook in "${BUILD_DIR}/config/hooks/normal/"*.hook.chroot; do
         if [[ -f "${hook}" ]]; then
