@@ -2,6 +2,8 @@
 
 #include <opengl/glshadermanager.h>
 #include <opengl/glutils.h>
+#include <render/rendertarget.h>
+#include <render/renderviewport.h>
 #include <KConfigGroup>
 #include <KSharedConfig>
 #include <QDBusInterface>
