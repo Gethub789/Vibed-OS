@@ -24,6 +24,8 @@ def test_theme():
     assert theme["windows"]["trafficLightSize"] == 14
     assert theme["type"]["uiSize"] == 13
     assert theme["color"]["accent"] == "#0A84FF"
+    assert theme["progressiveBlur"]["maximumRadius"] == 18
+    assert theme["floatingSidebar"]["inset"] == 8
 
 
 def test_shell_sources():
@@ -54,6 +56,7 @@ def test_desktop_config():
     assert glass["Bezel"] == "24"
     assert glass["Thickness"] == "40"
     assert glass["CornerRadius"] == "22"
+    assert kwin["Plugins"]["blurEnabled"] == "false"
 
 
 if __name__ == "__main__":

@@ -13,7 +13,9 @@
     "height": 30,
     "solid": false,
     "menuRadius": 12,
-    "textShadow": true
+    "textShadow": true,
+    "menuHoverAccent": "#0A84FF",
+    "statusItemGap": 8
   },
   "dock": {
     "bottomOffset": 8,
@@ -21,7 +23,9 @@
     "iconSize": 52,
     "iconGap": 6,
     "magnification": 1.6,
-    "magnificationFalloff": "cosine"
+    "magnificationFalloff": "cosine",
+    "leftRightSupported": true,
+    "autoHide": true
   },
   "windows": {
     "radiusWithToolbar": 26,
@@ -36,7 +40,9 @@
     "lockScreenClockSize": 96,
     "volumePopupRadius": 22,
     "searchRadius": 22,
-    "controlCenter": {"separateTiles": true, "backingPanel": false}
+    "controlCenter": {"separateTiles": true, "backingPanel": false},
+    "notificationStackGap": 8,
+    "overviewRadius": 22
   },
   "type": {
     "font": "Inter",
@@ -71,7 +77,23 @@
     "capsule": true,
     "scrollbar": "thin-auto-hide",
     "switchDragLens": true,
-    "sliderDragLens": true
+    "sliderDragLens": true,
+    "segmentedControlRadius": 999,
+    "buttonRadius": 999
+  },
+  "progressiveBlur": {
+    "toolbarHeight": 52,
+    "sidebarHeaderHeight": 44,
+    "maximumRadius": 18,
+    "strength": 1.0,
+    "reduceTransparencyFallback": "solid"
+  },
+  "floatingSidebar": {
+    "inset": 8,
+    "radiusOffset": -10,
+    "sectionTitleColor": "#8E8E93",
+    "selectionAccent": "#0A84FF",
+    "springMs": 300
   },
   "sounds": {
     "theme": "VibedGlass",

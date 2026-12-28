@@ -8,7 +8,7 @@ Animations=true
 
 [Plugins]
 liquidglassEnabled=true
-blurEnabled=true
+blurEnabled=false
 slidingpopupsEnabled=true
 overviewEnabled=true
 zoomEnabled=true

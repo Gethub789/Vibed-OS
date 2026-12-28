@@ -34,6 +34,27 @@ haruna
 vlc
 kamoso
 krecorder
+kinfocenter
+partitionmanager
+kamera
+krita
+kdenlive
+audacity
+khelpcenter
+kfontview
+vorbis-tools
+pipewire-audio
+wireplumber
+pipewire-pulse
+pipewire-jack
+libspa-0.2-bluetooth
+ufw
+fwupd
+apparmor
+apparmor-utils
+xdg-user-dirs
+xdg-desktop-portal
+xdg-desktop-portal-kde
 
 # Utilities
 marble
@@ -42,7 +63,11 @@ kclock
 kcalc
 kde-spectacle
 keepassxc-full
-kdeconnect
 kcolorchooser
 krdc
 ark
+systemsettings
+plasma-systemmonitor
+plasma-nm
+plasma-pa
+kdeconnect

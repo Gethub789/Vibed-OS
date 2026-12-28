@@ -28,6 +28,29 @@ The install hook no longer installs Vibed-named launchers that merely rename pac
 
 Resume point: 2 — shell/menu/dock/native surface implementation, followed by source checks in Actions.
 
+## Repository work completed where feasible
+
+- Centralized tuneable visual values in `custom/theme/vibed-theme.json`,
+  including menu bar, dock, window, surface, control, progressive-blur and
+  floating-sidebar values.
+- Replaced the stock Breeze-style/global panel defaults with Vibed defaults
+  where repository configuration exists.
+- Disabled the stock blur effect in KWin configuration so it does not compete
+  with the custom Liquid Glass effect.
+- Kept native Vibed apps and themed open-source applications rather than
+  adding renamed app aliases.
+- Added and validated the Debian trixie CMake effect build and fragment shader
+  checks.
+- Removed duplicate/duplicate-use package entries from the application package
+  list where identified.
+
+## Not implemented or not runtime-tested
+
+See [BLOCKED.md](/workspaces/Vibed-OS/BLOCKED.md) for the complete skip reasons.
+Major skipped groups: live KWin session proof, visual approval captures,
+full macOS app parity, Apple proprietary continuity/security, complete toolkit
+glass adoption, Mock-SIP, and hardware-dependent accessibility/continuity.
+
 ## Official-documentation check
 
 - Apple official macOS 26 Tahoe URL used by this repository specification did not resolve in this session (`https://www.apple.com/macos/tahoe/` returned 404).
