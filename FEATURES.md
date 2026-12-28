@@ -1,6 +1,12 @@
 # Vibed OS visual implementation status
 
-Resume point: 1 — native Liquid Glass effect compile in Debian trixie Actions.
+Resume point: 1 — native Liquid Glass effect: trixie container build and shader validation pass; synchronize/push and confirm the Actions run.
+
+## Verified locally in Debian trixie
+
+- Debian trixie container with KWin 6.3.6 headers built `bin/liquidglass.so`.
+- `glslangValidator -S frag custom/kwin-liquid-glass/shaders/liquidglass.frag` passed.
+- A clean trixie build passed after matching `paintWindow`, core render headers, `QSizeF`, and plugin source conventions.
 
 ## Decisions
 

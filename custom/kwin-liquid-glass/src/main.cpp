@@ -7,5 +7,3 @@ KWIN_EFFECT_FACTORY_SUPPORTED(LiquidGlassEffect,
                               return LiquidGlassEffect::supported();)
 
 } // namespace KWin
-
-#include "main.moc"

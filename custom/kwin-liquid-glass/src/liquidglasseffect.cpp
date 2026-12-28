@@ -185,7 +185,10 @@ void LiquidGlassEffect::paintWindow(const RenderTarget &renderTarget,
         const int tier = computeEffectiveTier();
 
         ShaderBinder binder(m_compositeShader.get());
-        m_compositeShader->setUniform("uResolution", QVector2D(viewport.renderRect().size().toSize()));
+        const QSizeF renderSize = viewport.renderRect().size();
+        m_compositeShader->setUniform("uResolution",
+                                      QVector2D(renderSize.width(),
+                                               renderSize.height()));
         m_compositeShader->setUniform("uPanelRect", QVector4D(geo.x(), geo.y(), geo.width(), geo.height()));
         m_compositeShader->setUniform("uCornerRadius", m_cornerRadius);
         m_compositeShader->setUniform("uPointerPos", QVector2D(m_pointerPos));
