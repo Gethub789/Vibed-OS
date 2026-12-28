@@ -1,16 +1,21 @@
 [KDE]
 ColorScheme=VibedGlassDark
-LookAndFeelPackage=org.kde.breezedark.desktop
+LookAndFeelPackage=
 SingleClick=false
-widgetStyle=Breeze
+widgetStyle=Fusion
 
 [General]
-font=Inter,10,-1,5,50,0,0,0,0,0
+font=Inter,13,-1,5,50,0,0,0,0,0
 fixed=JetBrains Mono,10,-1,5,50,0,0,0,0,0
-AccentColor=56,189,248
+AccentColor=10,132,255
+AllowKDEPanel=true
+UseSystemContrast=true
 
 [Icons]
 Theme=VibedIcons
 
 [Sounds]
 Theme=VibedGlass
+
+[Toolbar]
+ToolButtonStyle=IconOnly
