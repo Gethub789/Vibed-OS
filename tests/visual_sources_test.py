@@ -3,6 +3,7 @@
 import configparser
 import json
 import pathlib
+import xml.etree.ElementTree as ET
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -67,6 +68,34 @@ def test_menu_uses_theme_tokens():
     assert '{menu_theme["menuRadius"]}px' in menu
     assert '{menu_theme["menuHoverAccent"]}' in menu
     assert "#2563eb" not in menu.lower()
+
+    icon_names = [
+        "vibed-about",
+        "vibed-settings-menu",
+        "vibed-app-store",
+        "vibed-profiler",
+        "vibed-recent",
+        "vibed-applications",
+        "vibed-locations",
+        "vibed-downloads",
+        "vibed-documents",
+        "vibed-control-center-menu",
+        "vibed-widgets-menu",
+        "vibed-force-quit",
+        "vibed-power",
+        "vibed-sleep",
+        "vibed-restart",
+        "vibed-shutdown",
+        "vibed-lock",
+        "vibed-logout",
+    ]
+    icon_dir = ROOT / "custom/theme/icons/VibedIcons/scalable/actions"
+    for icon_name in icon_names:
+        assert f'"{icon_name}"' in menu
+        ET.parse(icon_dir / f"{icon_name}.svg")
+    assert "action.setShortcut(QKeySequence(shortcut))" in menu
+    assert 'menu.addMenu(menu_icon("vibed-locations"), "Locations")' in menu
+    assert 'menu.addMenu(menu_icon("vibed-power"), "Power")' in menu
 
 
 def test_desktop_config():

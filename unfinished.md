@@ -7,8 +7,10 @@ that branch. The local ISO attempt stopped during debootstrap before reaching
 the install hook. See the “Stage 1.2 image build” entry in
 [`BLOCKED.md`](./BLOCKED.md) for details.
 
-Stage 2.1 is implemented and checked. Stage 2.2–2.3 remain unfinished, as do
-Stages 1.3–1.8 and 3–7.
+Stages 2.1 and 2.2 source implementations are in place and checked. Menu
+keyboard/screen-edge behavior and top-panel integration still need a real
+Plasma session; this host has none. Stage 1.2 ISO/runtime proof is deferred at
+the user's direction.
 
 ## Stage 1.2 still required
 
@@ -28,8 +30,8 @@ Complete in the sequence specified by [`Visuals.md`](./Visuals.md):
 - **Stage 1.3–1.8:** refraction on a test surface; frost, tint, rim light and
   colour fringe; dock integration/shadow; Clear/Tinted styles and accessibility
   fallback; Wayland glass-region protocol; spring-based shape morphing.
-- **Stage 2.2–2.3:** consistent menu row icons, shortcuts, submenus and keyboard
-  behavior; verify top-panel app-menu and status-item integration in Plasma.
+- **Stage 2 runtime:** verify menu keyboard navigation, screen-edge placement,
+  top-panel app-menu and status-item integration in Plasma.
 - **Stage 3:** dock behavior and placement.
 - **Stage 4:** window treatment, floating sidebar and progressive blur.
 - **Stage 5:** Control Center, notifications, search/launcher, widgets,
