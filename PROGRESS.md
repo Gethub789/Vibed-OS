@@ -2,8 +2,15 @@
 
 - Done: Stage 0 — `tools/check.sh` is the single trixie/container check, install-hook plugin build failures are fatal, and the latest Actions run passed.
 - Repository pass: central theme tuning, stock-blur/KWin defaults, package optimization and skip notes have been added; the latest Visual implementation compile Actions run passed.
-- Current: Stage 1.2 — build dependencies, fork installation, plugin IDs, font-viewer package, and shader path are corrected. `tools/check.sh` passes, including both effect builds. The follow-up ISO build is blocked because this host's Docker environment denies debootstrap chroot device setup.
-- Next: build the ISO on an unrestricted Debian trixie runner, then boot a real Wayland session/VM and capture KWin activation logs and visual evidence.
+- Done: Stage 2.1 — the Vibed menu reads its radius and hover accent from the shared theme.
+- Current: Stage 2.2 — bring menu rows closer to the shared menu spec (icons, shortcuts, submenus, and keyboard behavior). Stage 1.2 ISO/runtime proof is deferred at the user's direction; its configuration fixes remain in place.
+- Next: Stage 2.3 — verify top-panel menu/status integration. Stages 1.3–1.8 and 3–7 remain unfinished.
+
+## Stage 2 breakdown
+
+- [x] 2.1 Use `menuRadius` and `menuHoverAccent` from `vibed-theme.json` in the Vibed menu.
+- [ ] 2.2 Implement consistent row affordances and verify keyboard behavior and screen-edge placement.
+- [ ] 2.3 Verify the top-panel app menu and status items in a Plasma session.
 
 ## Stage 0.3
 

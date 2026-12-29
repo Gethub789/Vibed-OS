@@ -1,13 +1,14 @@
 # Unfinished visual work
 
-Stage 1.2 source/configuration fixes are in place and `tools/check.sh` passed,
-including both effect builds. The ISO install hook and runtime are still
-unverified. The fixes are on the `stage-1-2-build-fixes` branch; the ISO can be
-built through the existing GitHub Actions workflow on that branch. The local
-ISO attempt stopped during debootstrap before reaching the install hook. See
-the “Stage 1.2 image build” entry in [`BLOCKED.md`](./BLOCKED.md) for details.
+Stage 1.2 source/configuration fixes are in place, but the ISO install hook and
+runtime are still unverified. The fixes are on the `stage-1-2-build-fixes`
+branch; the ISO can be built through the existing GitHub Actions workflow on
+that branch. The local ISO attempt stopped during debootstrap before reaching
+the install hook. See the “Stage 1.2 image build” entry in
+[`BLOCKED.md`](./BLOCKED.md) for details.
 
-No implementation work has been done on Stage 1.3 through Stage 7.
+Stage 2.1 is implemented and checked. Stage 2.2–2.3 remain unfinished, as do
+Stages 1.3–1.8 and 3–7.
 
 ## Stage 1.2 still required
 
@@ -20,14 +21,15 @@ No implementation work has been done on Stage 1.3 through Stage 7.
 - Capture genuine runtime/visual evidence; compilation and source checks are
   not runtime proof.
 
-## Stages 1.3–7, not started
+## Remaining work, not started
 
 Complete in the sequence specified by [`Visuals.md`](./Visuals.md):
 
 - **Stage 1.3–1.8:** refraction on a test surface; frost, tint, rim light and
   colour fringe; dock integration/shadow; Clear/Tinted styles and accessibility
   fallback; Wayland glass-region protocol; spring-based shape morphing.
-- **Stage 2:** system menu bar and shared menus/right-click menus.
+- **Stage 2.2–2.3:** consistent menu row icons, shortcuts, submenus and keyboard
+  behavior; verify top-panel app-menu and status-item integration in Plasma.
 - **Stage 3:** dock behavior and placement.
 - **Stage 4:** window treatment, floating sidebar and progressive blur.
 - **Stage 5:** Control Center, notifications, search/launcher, widgets,

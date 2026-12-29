@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Vibed OS menu for the top global menu bar."""
 
-import shutil
+import json
 import os
+import shutil
 import subprocess
 import sys
 
@@ -24,18 +25,20 @@ def main():
     app = QApplication(sys.argv)
     menu = QMenu()
     menu.setTitle("Vibed")
-    menu.setStyleSheet("""
-        QMenu {
+    with open("/usr/share/vibed/theme/vibed-theme.json", encoding="utf-8") as theme_file:
+        menu_theme = json.load(theme_file)["menuBar"]
+    menu.setStyleSheet(f"""
+        QMenu {{
             background: rgba(20, 24, 34, 236);
             color: #fafafa;
             border: 1px solid rgba(255,255,255,45);
-            border-radius: 12px;
+            border-radius: {menu_theme["menuRadius"]}px;
             padding: 8px;
             min-width: 280px;
-        }
-        QMenu::item { padding: 8px 24px 8px 18px; border-radius: 8px; }
-        QMenu::item:selected { background: #2563eb; }
-        QMenu::separator { height: 1px; background: rgba(255,255,255,35); margin: 5px 8px; }
+        }}
+        QMenu::item {{ padding: 8px 24px 8px 18px; border-radius: 8px; }}
+        QMenu::item:selected {{ background: {menu_theme["menuHoverAccent"]}; }}
+        QMenu::separator {{ height: 1px; background: rgba(255,255,255,35); margin: 5px 8px; }}
     """)
 
     menu.addAction("About Vibed OS").triggered.connect(

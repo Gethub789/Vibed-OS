@@ -61,6 +61,14 @@ def test_shell_sources():
     assert "Inherits=breeze" not in icon_theme
 
 
+def test_menu_uses_theme_tokens():
+    menu = (ROOT / "custom/plasma-widgets/vibed_menu.py").read_text()
+    assert 'json.load(theme_file)["menuBar"]' in menu
+    assert '{menu_theme["menuRadius"]}px' in menu
+    assert '{menu_theme["menuHoverAccent"]}' in menu
+    assert "#2563eb" not in menu.lower()
+
+
 def test_desktop_config():
     kwin = configparser.ConfigParser(interpolation=None)
     kwin.read(ROOT / "config/includes.chroot/etc/xdg/kwinrc")
@@ -79,5 +87,6 @@ def test_desktop_config():
 if __name__ == "__main__":
     test_theme()
     test_shell_sources()
+    test_menu_uses_theme_tokens()
     test_desktop_config()
     print("visual source tests passed")
