@@ -4,7 +4,7 @@
 - Repository pass: central theme tuning, stock-blur/KWin defaults, package optimization and skip notes have been added; the latest Visual implementation compile Actions run passed.
 - Done: Stage 2.1 — the Vibed menu reads its radius and hover accent from the shared theme.
 - Done: Stage 2.2 implementation — menu actions have original Vibed icons, shortcuts, and Locations/Power submenus; source checks and the trixie check pass.
-- Done: Stage 3.2 implementation — a custom Plasma task applet provides theme-driven magnification, running indicators, hover labels, ordered Downloads/Trash actions, and panel auto-hide. Source tests and Qt QML parsing pass.
+- Done: Stage 3.2 implementation — a custom Plasma task applet provides theme-driven magnification, running indicators, hover labels, ordered Downloads/Trash actions, panel auto-hide, launcher reordering, and basic pin/remove/hide/quit context actions. Source tests and Qt QML parsing pass.
 - Current: Stage 3.3 — verify dock behavior and visual proof in a real Plasma session. Stage 2 runtime verification and Stage 1.2 ISO/runtime proof also need a real session and remain deferred.
 - Next: Continue feasible visual implementation after the required stage review; Stages 1.3–1.8, 2 runtime verification, Stage 3 runtime/missing interactions, and 4–7 remain unfinished.
 

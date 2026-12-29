@@ -165,6 +165,13 @@ def test_dock_plasma_task_model():
     assert "StandardPaths.writableLocation(StandardPaths.DownloadLocation)" in dock_qml
     assert 'Qt.openUrlExternally("trash:/")' in dock_qml
     assert dock_qml.index("id: dockTasks") < dock_qml.index("id: downloadsItem")
+    assert "taskReorderingEnabled: true" in dock_qml
+    assert "dockTasks.move(sourceIndex, dockItem.index)" in dock_qml
+    assert "dockTasks.syncLaunchers()" in dock_qml
+    assert "dockTasks.requestAddLauncher" in dock_qml
+    assert "dockTasks.requestRemoveLauncher" in dock_qml
+    assert "dockTasks.requestToggleMinimized" in dock_qml
+    assert "dockTasks.requestClose" in dock_qml
     assert "applications:vibed-downloads.desktop" not in dock_config
     assert "applications:vibed-trash.desktop" not in dock_config
 

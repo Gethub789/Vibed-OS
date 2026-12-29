@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 import QtCore
 
@@ -26,6 +27,7 @@ PlasmoidItem {
         separateLaunchers: true
         hideActivatedLaunchers: false
         launchInPlace: true
+        taskReorderingEnabled: true
         filterByVirtualDesktop: false
         filterByScreen: false
         filterByActivity: false
@@ -76,6 +78,11 @@ PlasmoidItem {
                 height: Plasmoid.configuration.iconSize * scaleFactor
                 y: (parent.height - height) / 2
 
+                Drag.active: dragHandler.active
+                Drag.source: dockItem
+                Drag.hotSpot.x: width / 2
+                Drag.hotSpot.y: height / 2
+
                 Behavior on width {
                     NumberAnimation {
                         duration: 220
@@ -123,14 +130,89 @@ PlasmoidItem {
 
                     anchors.fill: parent
                     hoverEnabled: true
-                    acceptedButtons: Qt.LeftButton
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton
 
                     onEntered: root.pointerX = dockItem.x + width / 2
                     onPositionChanged: function(mouse) {
                         root.pointerX = dockItem.x + mouse.x;
                     }
                     onExited: root.pointerX = -1
-                    onClicked: dockTasks.requestActivate(dockTasks.makeModelIndex(dockItem.index))
+                    onClicked: function(mouse) {
+                        if (mouse.button === Qt.RightButton) {
+                            itemMenu.popup();
+                        } else {
+                            dockTasks.requestActivate(dockTasks.makeModelIndex(dockItem.index));
+                        }
+                    }
+                }
+
+                DragHandler {
+                    id: dragHandler
+                    target: dockItem
+                }
+
+                DropArea {
+                    anchors.fill: parent
+
+                    onDropped: function(drop) {
+                        if (!drop.source || drop.source === dockItem) {
+                            return;
+                        }
+
+                        const sourceIndex = drop.source.index;
+                        if (sourceIndex < 0 || sourceIndex >= dockTasks.launcherCount
+                                || dockItem.index >= dockTasks.launcherCount) {
+                            return;
+                        }
+
+                        if (sourceIndex !== dockItem.index
+                                && dockTasks.move(sourceIndex, dockItem.index)) {
+                            dockTasks.syncLaunchers();
+                        }
+                        drop.acceptProposedAction();
+                    }
+                }
+
+                Menu {
+                    id: itemMenu
+
+                    MenuItem {
+                        text: qsTr("Keep in Dock")
+                        visible: !dockItem.model.IsLauncher && !dockItem.model.HasLauncher
+                        onTriggered: {
+                            if (!dockTasks.requestAddLauncher(dockItem.model.LauncherUrl)) {
+                                console.warn("Unable to pin launcher:", dockItem.model.LauncherUrl);
+                            }
+                        }
+                    }
+
+                    MenuItem {
+                        text: qsTr("Remove from Dock")
+                        visible: dockItem.model.IsLauncher || dockItem.model.HasLauncher
+                        onTriggered: {
+                            if (!dockTasks.requestRemoveLauncher(dockItem.model.LauncherUrl)) {
+                                console.warn("Unable to remove dock launcher:", dockItem.model.LauncherUrl);
+                            }
+                        }
+                    }
+
+                    MenuSeparator {
+                        visible: dockItem.model.IsWindow
+                    }
+
+                    MenuItem {
+                        text: dockItem.model.IsMinimized ? qsTr("Show") : qsTr("Hide")
+                        visible: dockItem.model.IsWindow && dockItem.model.IsMinimizable
+                        onTriggered: dockTasks.requestToggleMinimized(
+                                         dockTasks.makeModelIndex(dockItem.index))
+                    }
+
+                    MenuItem {
+                        text: qsTr("Quit")
+                        visible: dockItem.model.IsWindow && dockItem.model.IsClosable
+                        onTriggered: dockTasks.requestClose(
+                                         dockTasks.makeModelIndex(dockItem.index))
+                    }
                 }
             }
         }

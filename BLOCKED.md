@@ -87,6 +87,8 @@
   window. Runtime interaction and visual proof still require a Plasma session.
 - Implementation status: the applet now has theme-driven magnification, task
   indicators, hover labels, Downloads/Trash footer actions, panel auto-hide,
-  and a theme-generated panel layout. The QML parser and source checks pass.
-  Drag/reorder/remove, context menus, genie minimize, side placement, and glass
-  rendering are not implemented or runtime-verified.
+  launcher reordering, basic pin/remove/hide/quit context actions, and a
+  theme-generated panel layout. The QML parser and source checks pass.
+  Drag-to-add/remove, full window/options/show-in-files menus, launch bounce,
+  badges, genie minimize, side placement, glass rendering, and all runtime
+  behavior remain unimplemented or unverified.
