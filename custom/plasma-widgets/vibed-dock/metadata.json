@@ -1,0 +1,11 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "org.vibed.dock",
+        "Name": "Vibed Dock",
+        "Description": "Floating launcher and task dock for Vibed OS",
+        "Version": "0.1.0",
+        "License": "MIT",
+        "Category": "Windows and Tasks"
+    }
+}

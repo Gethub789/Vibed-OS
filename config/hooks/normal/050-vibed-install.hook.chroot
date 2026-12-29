@@ -423,7 +423,7 @@ cat > /usr/share/applications/vibed/vibed-font-book.desktop <<'EOF'
 [Desktop Entry]
 Type=Application
 Name=Vibed Font Book
-Exec=kfontview
+Exec=gnome-font-viewer
 Icon=preferences-desktop-font
 Categories=Utility;
 EOF
@@ -593,8 +593,17 @@ OnlyShowIn=KDE;
 EOF
 
 # 15. Plasma 6.3 default layout script (Top Menu Bar + Floating Dock)
-mkdir -p /usr/share/plasma/layout-templates/org.vibed.desktop.defaultPanel/contents
-cp -f "${SRC}/plasma-widgets/layout.js" /usr/share/plasma/layout-templates/org.vibed.desktop.defaultPanel/contents/layout.js
+DOCK_DIR=/usr/share/plasma/plasmoids/org.vibed.dock
+LAYOUT_DIR=/usr/share/plasma/layout-templates/org.vibed.desktop.defaultPanel/contents
+mkdir -p "${DOCK_DIR}/contents/ui" "${DOCK_DIR}/contents/config" "${LAYOUT_DIR}"
+install -Dm644 "${SRC}/plasma-widgets/vibed-dock/metadata.json" "${DOCK_DIR}/metadata.json"
+install -Dm644 "${SRC}/plasma-widgets/vibed-dock/contents/ui/main.qml" "${DOCK_DIR}/contents/ui/main.qml"
+python3 "${SRC}/plasma-widgets/configure_vibed_dock.py" \
+    "${SRC}/theme/vibed-theme.json" \
+    "${SRC}/plasma-widgets/vibed-dock/contents/config/main.xml.in" \
+    "${SRC}/plasma-widgets/layout.js.in" \
+    "${DOCK_DIR}/contents/config/main.xml" \
+    "${LAYOUT_DIR}/layout.js"
 cat > /usr/share/plasma/layout-templates/org.vibed.desktop.defaultPanel/metadata.json <<'EOF'
 {
     "KPlugin": {
@@ -618,6 +627,20 @@ cmake --build /tmp/build-liquidglass
 cmake --install /tmp/build-liquidglass
 rm -rf /tmp/build-liquidglass
 echo "[Vibed OS] Liquid Glass KWin effect built and installed successfully."
+
+# Build and install the stock blur fork so KWin can disable its built-in blur
+# without leaving glass surfaces without a blur effect.
+test -f "${SRC}/kwin-stock-blur-fork/CMakeLists.txt" || {
+    echo "[Vibed OS][ERROR] Stock blur fork CMakeLists.txt is missing." >&2
+    exit 1
+}
+echo "[Vibed OS] Building the KWin stock blur fork..."
+mkdir -p /tmp/build-stock-blur
+cmake -S "${SRC}/kwin-stock-blur-fork" -B /tmp/build-stock-blur -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+cmake --build /tmp/build-stock-blur
+cmake --install /tmp/build-stock-blur
+rm -rf /tmp/build-stock-blur
+echo "[Vibed OS] Stock blur KWin effect built and installed successfully."
 
 # 17. Enable Flathub remote for KDE Discover
 if command -v flatpak >/dev/null 2>&1; then

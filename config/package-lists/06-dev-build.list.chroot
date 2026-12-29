@@ -6,6 +6,8 @@ extra-cmake-modules
 ninja-build
 pkg-config
 kwin-dev
+libkdecorations3-dev
+libxcb-composite0-dev
 qt6-base-dev
 qt6-declarative-dev
 qt6-tools-dev

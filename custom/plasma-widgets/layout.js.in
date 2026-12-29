@@ -4,7 +4,7 @@
 // 1. Top Menu Bar (30px, transparent, Vibed menu, global app menu, status items and clock)
 var topBar = new Panel("org.kde.panel");
 topBar.location = "top";
-topBar.height = 30;
+topBar.height = @@MENU_BAR_HEIGHT@@;
 topBar.floating = false;
 topBar.hiding = "none";
 
@@ -33,41 +33,13 @@ clk.writeConfig("customDateFormat", "ddd d MMM");
 // 2. Centered Floating Glass Dock
 var dock = new Panel("org.kde.panel");
 dock.location = "bottom";
-dock.height = 68;
+dock.height = @@DOCK_PANEL_HEIGHT@@;
 dock.lengthMode = "fit";
 dock.alignment = "center";
 dock.floating = true;
-dock.hiding = "dodgewindows";
-dock.distance = 8;
+dock.hiding = "autohide";
 
-var tasks = dock.addWidget("org.kde.plasma.icontasks");
-tasks.currentConfigGroup = ["General"];
-tasks.writeConfig("launchers", [
-    "applications:org.kde.dolphin.desktop",
-    "applications:vibed-launcher.desktop",
-    "applications:firefox-esr.desktop",
-    "applications:org.kde.neochat.desktop",
-    "applications:thunderbird.desktop",
-    "applications:vibetime.desktop",
-    "applications:vibed-notes.desktop",
-    "applications:vibed-pages.desktop",
-    "applications:org.kde.gwenview.desktop",
-    "applications:org.kde.elisa.desktop",
-    "applications:org.kde.discover.desktop",
-    "applications:org.kde.konsole.desktop",
-    "applications:vibed-settings.desktop",
-    "applications:vibed-stacks.desktop",
-    "applications:trash.desktop"
-]);
-tasks.writeConfig("iconSpacing", 6);
-tasks.writeConfig("iconSize", 52);
-tasks.writeConfig("indicateAudioStreams", true);
-tasks.writeConfig("interactiveMute", true);
-tasks.writeConfig("maxStripes", 1);
-tasks.writeConfig("wheelEnabled", true);
-tasks.writeConfig("highlightWindows", true);
-tasks.writeConfig("groupedTaskVisualization", "groupPopups");
-tasks.writeConfig("launchersRequireUpdates", false);
+dock.addWidget("org.vibed.dock");
 
 // 3. Default dynamic night glass wallpaper
 var allDesktops = desktops();

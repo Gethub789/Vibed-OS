@@ -44,7 +44,7 @@ bool LiquidGlassEffect::loadShaders()
 {
     const QString shaderDir = QStandardPaths::locate(
         QStandardPaths::GenericDataLocation,
-        QStringLiteral("kwin/effects/liquidglass/shaders"),
+        QStringLiteral("kwin/effects/vibed-liquid-glass/shaders"),
         QStandardPaths::LocateDirectory);
 
     if (shaderDir.isEmpty()) {
