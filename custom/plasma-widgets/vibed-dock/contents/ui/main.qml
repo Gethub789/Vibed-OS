@@ -5,6 +5,8 @@ import QtCore
 
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.plasmoid
+import org.kde.plasma.workspace.trianglemousefilter
+import org.kde.plasma.private.taskmanager as TaskManagerApplet
 import org.kde.taskmanager as TaskManager
 
 PlasmoidItem {
@@ -41,6 +43,28 @@ PlasmoidItem {
 
         function onLaunchersChanged() {
             dockTasks.launcherList = Plasmoid.configuration.launchers;
+        }
+    }
+
+    readonly property TaskManagerApplet.Backend backend: TaskManagerApplet.Backend {}
+
+    MouseHandler {
+        anchors.fill: dockRow
+        target: dockRow
+
+        onUrlsDropped: function(urls) {
+            if (!urls.every(url => backend.isApplication(url))) {
+                return;
+            }
+
+            urls.forEach(url => {
+                if (dockTasks.launcherPosition(url) >= 0) {
+                    return;
+                }
+                if (!dockTasks.requestAddLauncher(url)) {
+                    console.warn("Unable to add dock launcher:", url);
+                }
+            });
         }
     }
 

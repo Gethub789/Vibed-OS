@@ -161,6 +161,9 @@ def test_dock_plasma_task_model():
     assert "TaskManager.TasksModel.SortManual" in dock_qml
     assert "onLauncherListChanged: Plasmoid.configuration.launchers = launcherList" in dock_qml
     assert "function onLaunchersChanged()" in dock_qml
+    assert "org.kde.plasma.workspace.trianglemousefilter" in dock_qml
+    assert "backend.isApplication(url)" in dock_qml
+    assert "dockTasks.launcherPosition(url)" in dock_qml
     assert "dockTasks.makeModelIndex(dockItem.index)" in dock_qml
     assert "dockTasks.requestActivate" in dock_qml
     assert "Math.cos(Math.PI * distance / radius)" in dock_qml
