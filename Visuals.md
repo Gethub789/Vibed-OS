@@ -1,40 +1,39 @@
 # VISUALS: Vibed OS visual specification and build instructions
 
-This replaces all earlier visual instructions, including COPILOT-TASK.md.
+This replaces all earlier visual instructions, including COPILOT-TASK.md and
+the previous Visuals.md.
 
-Goal: the look and behaviour of macOS 26 Tahoe with Liquid Glass, on Debian
-trixie with KDE Plasma (KWin), using original icons, wallpapers, sounds and
-names. Never copy Apple assets. Sizes are our targets at 100% scale, not
-official Apple values. All tunable values live in
-`custom/theme/vibed-theme.json`.
+Goal: the look and behaviour of macOS 26 Tahoe with Liquid Glass, plus the
+macOS 27 style Liquid Glass slider, on Debian trixie with KDE Plasma, using
+original icons, wallpapers, sounds and names. Never copy Apple assets. Sizes
+are our targets at 100% scale, not official Apple values. All tunable values
+live in `custom/theme/vibed-theme.json`.
 
 ---
 
 ## 0. HOW TO WORK (read before every task)
 
-1. Do ONE task from the stage list at a time, in order. Do not read ahead and
-   build later stages.
-2. Before editing, state in three lines: the task, the files you will touch,
-   and how you will prove it works.
-3. Keep `tools/check.sh` as the single check. It runs the same steps as CI
-   inside a `debian:trixie` container. Run it before every push. If you cannot
-   run it here, say so. Never claim a result you did not see.
-4. Never guess a KWin, Qt or Plasma API. Read the installed headers or the
-   source (`apt-get source kwin`) and name the file you read.
-5. When something fails:
-   - Quote the FIRST error exactly.
-   - State the cause, then make one focused fix and rerun.
-   - After 3 failed attempts at the same task, STOP. Restore the last working
-     commit (without deleting history), write `BLOCKED.md` with the error,
-     what you tried and your best next idea, and wait for me.
+1. **Never ask me anything and never wait for approval.** Do everything in this
+   file. Make sensible choices yourself and record them.
+2. **PROGRESS.md** lists what you did: task, proof, and whether it is
+   "Built, untested" or "Verified", plus the next task. Read it first in every
+   chat.
+3. **Your own mistakes are not blockers.** Build errors, failed tests and bugs
+   must be fixed, not written off. Do not create or use `BLOCKED.md`. If it
+   exists, retry everything in it, then delete it.
+4. Work in stage order, one task at a time. If a fix fails 3 times, read the
+   headers or source again and try a different approach. If the session cannot
+   solve it, mark it "Unfinished" in PROGRESS.md with the error, continue, and
+   come back to it later. "Not possible" is only for things the hardware or
+   Apple's closed services truly prevent.
+5. `tools/check.sh` is the single check, the same as CI in `debian:trixie`.
+   Commit and push each working task. Never claim a result you did not see.
 6. Never make a check pass by deleting it, weakening it, skipping a test,
-   adding `|| true` or hiding errors. If a test is wrong, explain why and ask.
-7. One small commit per working task. Push only when the check passes.
-8. A passing build does not prove anything looks right. Visual tasks are done
-   only when I approve screenshots or a recording from a real session or VM.
-   Never fake these, and never fake glass with a static image.
-9. Keep `PROGRESS.md` updated: done, current task, next. Read it first in every
-   new chat.
+   adding `|| true` or hiding errors.
+7. Never guess a KWin, Qt or Plasma API. Read the installed headers or source.
+8. A passing build does not prove anything looks right. Never fake screenshots
+   or glass. What you cannot see running stays "Built, untested".
+9. Do not build an ISO. I will do that.
 
 ---
 
@@ -43,108 +42,280 @@ official Apple values. All tunable values live in
 ### Stage 0: a clean baseline
 - 0.1 Create `tools/check.sh` from the current CI steps.
 - 0.2 Make it pass without weakening any check.
-- 0.3 Make the install hook FAIL if the glass plugin fails to build.
+- 0.3 Make the install hook FAIL if the glass renderer or its host fails to
+  build.
 
-### Stage 1: Liquid Glass
-- 1.1 Fork KWin's blur effect from the exact KWin version in the ISO, under a
-  new plugin id, keeping licence headers. Compile it with no visual change.
-- 1.2 Load it in a session and confirm in the KWin log that it is active.
-  Disable the stock blur effect to avoid double blur.
-- 1.3 Add the refraction shader (section 1) on one test surface.
-- 1.4 Add frost, tint, rim light and colour fringe.
-- 1.5 Apply it to the dock. Add soft shadow in a separate pass.
-- 1.6 Add Clear and Tinted styles, sliders, reduce-transparency fallback.
-- 1.7 Add the Wayland protocol so surfaces can declare glass regions.
-- 1.8 Add shape morphing with springs.
-**STOP for approval.**
+### Stage 1: Liquid Glass (our own renderer)
+- 1.1 Save the code in section 1C as `custom/glass/demo.py`, unchanged. Add
+  its `--shot` mode to the check.
+- 1.2 Move its shaders into shared files in `custom/glass/shaders/`. The demo
+  loads them from there and looks the same.
+- 1.3 Improve the frost: replace the downscaled copy with GPU dual Kawase blur.
+- 1.4 Add the glass slider and advanced sliders (section 1A).
+- 1.5 Build the renderer library for in-app and shell use.
+- 1.6 Build the thin compositor host so glass refracts other windows. Log that
+  it loaded. Disable stock blur to avoid double blur.
+- 1.7 Apply it to the dock. Add soft shadow in a separate pass.
+- 1.8 Add reduce-transparency fallback.
+- 1.9 Add the Wayland protocol so surfaces can declare glass regions.
+- 1.10 Add shape morphing with springs.
 
-### Stage 2: menu bar and menus (sections 2 and 2A). STOP for approval.
-### Stage 3: dock (section 3). STOP for approval.
-### Stage 4: windows, sidebar, progressive blur (sections 4, 4A, 4B). STOP.
-### Stage 5: other surfaces (section 5). STOP after each surface.
+### Stage 2: menu bar and menus (sections 2 and 2A)
+### Stage 3: dock (section 3)
+### Stage 4: windows, sidebar, progressive blur (sections 4, 4A, 4B)
+### Stage 5: other surfaces (section 5)
 ### Stage 6: elements, apps and features (section 7), one item per task.
-### Stage 7: Mock-SIP (section 8). Test only in a disposable VM. STOP.
+### Stage 7: Mock-SIP (section 8). Test only in a disposable VM
 
-Before starting any stage, split it into small tasks in `PROGRESS.md` and show
-me the list.
+Before starting any stage, split it into small tasks in `PROGRESS.md`.
 
 ---
 
-## 1. LIQUID GLASS: a native OS material
+## 1. LIQUID GLASS: our own renderer
+
+`custom/glass/demo.py` is the reference for how the glass LOOKS. Its shader,
+optics and values are the source of truth. Do not use KWin's blur look or the
+earlier KWin liquid glass look.
 
 No CSS, SVG filters, backdrop-filter, HTML, Electron or webviews anywhere in
 the effect.
 
-- **Compositor:** a KWin C++ effect with GLSL renders glass on the GPU from the
-  live desktop BEHIND each surface (wallpaper, windows, video). It must sample
-  the background, never the surface's own pixels.
-- **Protocol:** surfaces declare glass regions, shape, radius, style (Clear or
-  Tinted) and press state over Wayland.
+- **One renderer, one set of shaders**, shared by every surface. No copies.
+- **Optics (from the demo):** rounded slab with a curved bezel, convex squircle
+  height `f(x) = (1-(1-x)^4)^(1/4)`, x = distance from edge / bezel width, one
+  refraction, index 1.5, colour fringe, saturation 1.4, rim highlight.
+  Start: bezel 24, thickness 40. Keep bezel no larger than the corner radius
+  where possible.
+- **Background:** the glass samples the live content BEHIND it, never its own
+  pixels.
+- **In apps:** the toolkit renders the app's content to a texture and draws the
+  glass over it.
+- **Over other windows:** on Wayland only the compositor can see them. Write
+  the smallest possible KWin host that hands the live background texture to OUR
+  shaders and does nothing else. Reuse existing plumbing where it helps. Do not
+  write a new compositor. If this cannot work, mark it in PROGRESS.md.
+- **Protocol:** surfaces declare glass regions, shape, radius, glass level and
+  press state over Wayland.
 - **Toolkit:** shared Qt/QML components and a Qt widget style, GTK where
-  feasible. Glass over an app's own scrolling content is done in the toolkit
-  with the same shader. List the apps that cannot support it.
+  feasible. List the apps that cannot support it.
 - **Performance:** redraw only damaged regions (including the blur and
   refraction margin), follow the refresh rate, no frame copies to the CPU.
 
-Shape: a rounded slab with a curved bezel. Height is a convex squircle
-`f(x) = (1-(1-x)^4)^(1/4)`, x = distance from edge / bezel width. One
-refraction, air to glass, index 1.5.
+**Proof:** drag a glass capsule over a checkerboard, a playing video and
+another app's window. Lines visibly bend at the edges and stay nearly straight
+in the centre.
 
-Starting fragment shader. Adapt it to KWin's shader conventions, check the Y
-axis and fix anything that does not compile.
+## 1A. LIQUID GLASS SLIDER (macOS 27 style)
 
-```glsl
-uniform sampler2D sharpTex, blurTex;   // live background
-uniform vec2 size;                     // surface size, px
-uniform vec2 texSize;                  // background texture size, px
-uniform vec2 origin;                   // surface position in texture, px
-uniform vec2 light;                    // normalised light direction
-uniform float radius, bezel, thickness, frost, tintAmount;
-uniform vec3 tint;
-in vec2 uv;                            // 0..1 across the surface
-out vec4 outColor;
+In Settings > Appearance > Liquid Glass, with a live preview. One slider from
+**Ultra Clear** to **Fully Tinted**, applied instantly to every glass surface.
 
+| Position | frost | tint amount |
+| --- | --- | --- |
+| 0 (ultra clear) | 0.0 | 0.0 |
+| 0.5 (default) | 0.25 | 0.12 |
+| 1 (fully tinted) | 1.0 | 0.7 |
+
+- Interpolate between these, as the demo's `look()` does.
+- Tint is light in light mode and dark in dark mode. Text stays readable.
+- Also add it to Control Center. Save the value per user.
+- Under "Advanced": opacity (tint strength), frost, refraction (thickness),
+  bezel width, colour fringe, saturation, highlight strength, and Reset.
+- Reduce transparency overrides the slider with a solid fill.
+
+## 1B. BUILD IT THE NATIVE APPLE WAY
+
+Apple has not published the source of Liquid Glass. Copy the structure visible
+in its public developer APIs: SwiftUI `glassEffect` and `GlassEffectContainer`,
+and AppKit `NSGlassEffectView` and `NSGlassEffectContainerView`.
+
+- **The system draws the material, apps only ask for it.** No app has its own
+  glass shader. Offer one Qt/QML call, for example
+  `GlassEffect { variant: Regular; shape: Capsule; tint: ...; interactive: true }`.
+- **Variants:** Regular (default) and Clear (for use over photos and video).
+- **Containers:** a `GlassContainer` draws nearby shapes in one pass from one
+  shared background sample, so they blend and morph. Glass never samples other
+  glass.
+- **Identity:** shapes carry an id, so a button can morph into its menu.
+- **Interactive:** pressed glass scales, flexes and lights up from the touch
+  point, with springs.
+- **Layering:** glass is for the floating control layer, content stays solid.
+- **Native code:** the final renderer is C++ and GLSL on the GPU. Python is
+  only for the preview.
+
+## 1C. THE REFERENCE PREVIEW (save as `custom/glass/demo.py`)
+
+Run: `sudo apt install python3-pyqt6 python3-moderngl`, then
+`python3 custom/glass/demo.py`. The Python window, stylesheet and downscaled
+blur are preview shortcuts; the shader and `look()` values are the reference.
+
+```python
+#!/usr/bin/env python3
+"""Vibed glass prototype: our own OpenGL renderer, no KWin. Drag the capsule.
+Debian: sudo apt install python3-pyqt6 python3-moderngl"""
+import sys
+import moderngl
+from PyQt6.QtCore import Qt, QRectF
+from PyQt6.QtGui import QColor, QFont, QGuiApplication, QImage, QPainter
+from PyQt6.QtOpenGLWidgets import QOpenGLWidget
+from PyQt6.QtWidgets import QApplication, QSlider
+
+W, H, SIZE = 1000, 640, (460, 100)
+
+VERT = """#version 330
+uniform vec2 rectPos, rectSize, screen;
+out vec2 uv;
+void main() {
+    uv = vec2(gl_VertexID & 1, gl_VertexID >> 1);      // (0,0) = top left
+    vec2 p = (rectPos + uv * rectSize) / screen;
+    gl_Position = vec4(p.x*2.0 - 1.0, 1.0 - p.y*2.0, 0.0, 1.0);
+}"""
+
+BACK = """#version 330
+uniform sampler2D sharpTex;
+in vec2 uv; out vec4 outColor;
+void main() { outColor = texture(sharpTex, uv); }"""
+
+GLASS = """#version 330
+uniform sampler2D sharpTex, blurTex;
+uniform vec2 rectPos, rectSize, screen;
+const float radius=50.0, bezel=24.0, thickness=40.0;
+uniform float frost, tintAmount;
+in vec2 uv; out vec4 outColor;
 float sdf(vec2 p) {
-    vec2 q = abs(p) - size*0.5 + radius;
+    vec2 q = abs(p) - rectSize*0.5 + radius;
     return length(max(q,0.0)) + min(max(q.x,q.y),0.0) - radius;
 }
 vec3 bg(vec2 px) {
-    vec2 t = (origin + px) / texSize;
+    vec2 t = (rectPos + px) / screen;
     return mix(texture(sharpTex,t).rgb, texture(blurTex,t).rgb, frost);
 }
 void main() {
-    vec2 px = uv*size, p = px - size*0.5;
+    vec2 px = uv*rectSize, p = px - rectSize*0.5;
     float d = sdf(p);
     if (d > 0.5) discard;
     vec2 g = normalize(vec2(sdf(p+vec2(1,0)) - sdf(p-vec2(1,0)),
                             sdf(p+vec2(0,1)) - sdf(p-vec2(0,1))) + 1e-6);
-    float x = clamp(-d/bezel, 0.001, 1.0);
-    float a = 1.0 - x;
+    float a = 1.0 - clamp(-d/bezel, 0.001, 1.0);
     float base = 1.0 - a*a*a*a;
     float h = thickness * pow(base, 0.25);
-    float slope = (thickness/bezel) * a*a*a * pow(base, -0.75);
-    float t1 = atan(slope);
+    float t1 = atan((thickness/bezel) * a*a*a * pow(base, -0.75));
     float t2 = asin(sin(t1)/1.5);
-    vec2 off = -g * h * tan(t1 - t2);       // bend inwards
-    vec3 c = vec3(bg(px + off*1.03).r,      // colour fringe
-                  bg(px + off).g,
-                  bg(px + off*0.97).b);
-    float l = dot(c, vec3(0.2126,0.7152,0.0722));
-    c = mix(vec3(l), c, 1.4);               // saturation
-    c = mix(c, tint, tintAmount);
+    vec2 off = -g * h * tan(t1 - t2);
+    vec3 c = vec3(bg(px + off*1.03).r, bg(px + off).g, bg(px + off*0.97).b);
+    c = mix(vec3(dot(c, vec3(0.2126,0.7152,0.0722))), c, 1.4);
+    c = mix(c, vec3(1.0), tintAmount);
     float rim = 1.0 - smoothstep(0.0, 2.5, -d);
-    c += rim * (0.15 + 0.55*pow(abs(dot(g,light)), 3.0));
+    c += rim * (0.15 + 0.55*pow(abs(dot(g, normalize(vec2(-0.6,-0.8)))), 3.0));
     float aa = 1.0 - smoothstep(-0.5, 0.5, d);
-    outColor = vec4(c*aa, aa);              // premultiplied
-}
+    outColor = vec4(c*aa, aa);
+}"""
+
+
+def wallpaper():
+    img = QImage(W, H, QImage.Format.Format_RGBA8888)
+    p = QPainter(img)
+    for y in range(0, H, 40):
+        for x in range(0, W, 40):
+            p.fillRect(x, y, 40, 40, QColor("#1d4ed8" if (x + y) // 40 % 2 else "#f8fafc"))
+    p.fillRect(QRectF(0, 250, W, 110), QColor("#f97316"))
+    p.setFont(QFont("Inter", 40, QFont.Weight.Bold))
+    p.drawText(QRectF(0, 250, W, 110), Qt.AlignmentFlag.AlignCenter, "Vibed Liquid Glass")
+    p.end()
+    return img
+
+
+def look(amount):
+    """One slider: 0 = ultra clear, 0.5 = your spec values, 1 = fully tinted."""
+    def curve(low, mid, high):
+        if amount < 0.5:
+            return low + (mid - low) * amount * 2
+        return mid + (high - mid) * (amount - 0.5) * 2
+    return {"frost": curve(0.0, 0.25, 1.0), "tintAmount": curve(0.0, 0.12, 0.7)}
+
+
+class Renderer:
+    def __init__(self, ctx):
+        self.ctx = ctx
+        sharp = wallpaper()
+        smooth = Qt.TransformationMode.SmoothTransformation
+        keep = Qt.AspectRatioMode.IgnoreAspectRatio
+        blur = sharp.scaled(W // 8, H // 8, keep, smooth).scaled(W, H, keep, smooth)
+        self.textures = [self.texture(sharp), self.texture(blur)]
+        self.passes = []
+        for frag in (BACK, GLASS):
+            prog = ctx.program(vertex_shader=VERT, fragment_shader=frag)
+            self.passes.append((prog, ctx.vertex_array(prog, [])))
+
+    def texture(self, img):
+        img = img.convertToFormat(QImage.Format.Format_RGBA8888)
+        tex = self.ctx.texture((W, H), 4, img.constBits().asstring(img.sizeInBytes()))
+        tex.repeat_x = tex.repeat_y = False
+        return tex
+
+    def draw(self, pos, amount=0.5):
+        for unit, tex in enumerate(self.textures):
+            tex.use(unit)
+        self.ctx.enable(moderngl.BLEND)
+        self.ctx.blend_func = moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA
+        rects = (((0, 0), (W, H)), (pos, SIZE))
+        for (prog, vao), (at, size) in zip(self.passes, rects):
+            for name, value in (("sharpTex", 0), ("blurTex", 1), ("screen", (W, H)),
+                                ("rectPos", at), ("rectSize", size),
+                                *look(amount).items()):
+                if name in prog:
+                    prog[name].value = value
+            vao.render(moderngl.TRIANGLE_STRIP, vertices=4)
+
+
+class Demo(QOpenGLWidget):
+    def __init__(self):
+        super().__init__()
+        self.setFixedSize(W, H)
+        self.setWindowTitle("Vibed glass prototype: drag me")
+        self.pos_ = (270.0, 300.0)
+        self.slider = QSlider(Qt.Orientation.Horizontal, self)
+        self.slider.setRange(0, 100)
+        self.slider.setValue(50)
+        self.slider.setGeometry(W // 2 - 180, H - 60, 360, 36)
+        self.slider.setStyleSheet("background:#ffffff;border-radius:18px;padding:0 14px")
+        self.slider.valueChanged.connect(lambda _: self.update())
+
+    def initializeGL(self):
+        self.renderer = Renderer(moderngl.create_context())
+
+    def paintGL(self):
+        ctx = self.renderer.ctx
+        fbo = ctx.detect_framebuffer(self.defaultFramebufferObject())
+        fbo.use()
+        ratio = self.devicePixelRatioF()
+        ctx.viewport = (0, 0, round(W * ratio), round(H * ratio))
+        self.renderer.draw(self.pos_, self.slider.value() / 100)
+
+    def mouseMoveEvent(self, e):
+        self.pos_ = (e.position().x() - SIZE[0] / 2, e.position().y() - SIZE[1] / 2)
+        self.update()
+
+
+def screenshot(path):
+    app = QGuiApplication(sys.argv[:1])
+    ctx = moderngl.create_context(standalone=True, backend="egl")
+    fbo = ctx.simple_framebuffer((W, H), components=4)
+    fbo.use()
+    Renderer(ctx).draw((270.0, 300.0))
+    data = fbo.read(components=4)
+    QImage(data, W, H, QImage.Format.Format_RGBA8888).mirrored(False, True).save(path)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--shot":
+        screenshot(sys.argv[2])
+    else:
+        app = QApplication(sys.argv)
+        demo = Demo()
+        demo.show()
+        sys.exit(app.exec())
 ```
-
-Start: bezel 24, thickness 40, frost 0.25, tintAmount 0.12. Keep bezel no
-larger than the corner radius where possible. Morph shapes with a smooth
-minimum, animated by springs. Provide a slider for every value.
-
-**Proof:** drag a glass capsule over a checkerboard and a playing video. Lines
-visibly bend at the edges and stay nearly straight in the centre.
 
 ## 2. MENU BAR
 - The menu bar is NOT an app. It is part of the system shell: always on screen,
@@ -189,8 +360,7 @@ all look and behave the same everywhere (Qt, GTK, Firefox, desktop).
 - Order: file manager, launcher, pinned, running, divider, Downloads, Trash.
 - Running dots, hover names, launch bounce, badges, drag to add, reorder or
   remove, right-click menu, genie minimise, bottom/left/right, auto-hide.
-- If the stock Plasma panel cannot do this, say so and propose a custom dock
-  before writing it.
+- If the stock Plasma panel cannot do this, write a custom dock and record why.
 
 ## 4. WINDOWS AND CONTROLS
 - Radius 26 px with toolbar, 16 px without. Large soft shadow, deeper when
@@ -217,8 +387,9 @@ all look and behave the same everywhere (Qt, GTK, Firefox, desktop).
   edge, with a gentle fade. No hard line and no solid strip.
 - Vary the blur radius itself (blend between blur levels by position). Fading
   the opacity of one blurred copy is not enough.
-- Build it in the toolkit as a shared shader; heights and strength go in the
-  theme file. Turn it into a plain fill with reduce transparency.
+- Build it in the toolkit as a shared shader, reusing the renderer's blur
+  levels; heights and strength go in the theme file. Turn it into a plain fill
+  with reduce transparency.
 - Proof: scroll small text under a toolbar. It loses sharpness gradually.
 
 ## 5. OTHER SURFACES
@@ -266,10 +437,10 @@ only as each replacement is ready, so the desktop never breaks.
 - **Utilities:** terminal, activity monitor, disk utility, system information,
   console, screenshot and recorder, archives, colour meter, migration.
 - **Settings:** account, network, Bluetooth, VPN, battery, general, updates,
-  storage, login items, appearance, accessibility, Control Center, desktop and
-  dock, displays, wallpaper, screen saver, notifications, sound, focus, screen
-  time, lock screen, privacy, users, input devices, printers, sharing, backup,
-  date, language.
+  storage, login items, appearance (including the Liquid Glass slider),
+  accessibility, Control Center, desktop and dock, displays, wallpaper, screen
+  saver, notifications, sound, focus, screen time, lock screen, privacy, users,
+  input devices, printers, sharing, backup, date, language.
 - **Security and continuity:** encryption, firewall, permissions, camera and mic
   indicators, keychain, fingerprint; nearby file drop, shared clipboard,
   hand-off, shared keyboard and mouse, second display, phone webcam, mirroring
@@ -286,7 +457,8 @@ An original feature, named "Vibed SIP". It guards against accidents and casual
 damage. It is NOT a real security boundary; a determined root user can bypass
 it, and the UI and docs must say so.
 
-Before coding, propose a design and wait for approval. Starting idea:
+Write the design in `docs/vibed-sip.md`, then build it. Keep it off by default
+until it has passed the VM tests. Design:
 - Protect `/usr`, `/bin`, `/sbin`, `/boot` and Vibed system files, with a
   read-only mount or AppArmor. Never lock `/home`, `/etc`, `/var`, `/tmp` or
   `/usr/local`.

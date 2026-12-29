@@ -5,8 +5,9 @@
 - Done: Stage 2.1 — the Vibed menu reads its radius and hover accent from the shared theme.
 - Done: Stage 2.2 implementation — menu actions have original Vibed icons, shortcuts, and Locations/Power submenus; source checks and the trixie check pass.
 - Done: Stage 3.2 implementation — a custom Plasma task applet provides theme-driven magnification, startup bounce with reduce-motion support, running indicators, hover labels, ordered Downloads/Trash actions, panel auto-hide, drag-to-pin/reorder/remove, and basic pin/remove/hide/quit context actions. Source tests and Qt QML parsing pass.
-- Current: Stage 3.3 — verify dock behavior and visual proof in a real Plasma session. Stage 2 runtime verification and Stage 1.2 ISO/runtime proof also need a real session and remain deferred.
-- Next: Continue feasible visual implementation after the required stage review; Stages 1.3–1.8, 2 runtime verification, Stage 3 runtime/missing interactions, and 4–7 remain unfinished.
+- Legacy: the earlier KWin Liquid Glass shader/effect is not the renderer source of truth; do not extend it for the new specification.
+- Current: Stage 1.1 — save the supplied OpenGL reference demo unchanged as `custom/glass/demo.py` and run its `--shot` mode from `tools/check.sh`.
+- Next: Stage 1.2 — move the demo shaders into shared files under `custom/glass/shaders/` and keep the preview visually unchanged.
 
 ## Stage 2 breakdown
 
@@ -25,14 +26,18 @@
 - [x] Install hook returns failure when the liquid-glass CMake/build/install sequence fails.
 - [x] Hook has no success-shaped fallback for a missing or failed plugin.
 
-## Stage 1.1
+## Stage 1 breakdown
 
-- [x] Debian trixie 6.3.6 KWin source obtained via `apt-get source kwin`.
-- [x] Stock blur plugin source and licence/header reviewed for a separate plugin fork.
-- [x] Fork builds with no visual change.
-
-Stage 1.1 is Built, untested in CI runtime; the trixie container build is
-verified. Runtime loading remains untested.
+- [ ] 1.1 Save the specified Python/OpenGL preview unchanged and add `--shot` to the check.
+- [ ] 1.2 Move its vertex, background, and glass shaders to shared files.
+- [ ] 1.3 Replace the preview's downscaled blur with GPU dual-Kawase blur.
+- [ ] 1.4 Add the main and advanced Liquid Glass sliders.
+- [ ] 1.5 Build a shared renderer library for in-app and shell use.
+- [ ] 1.6 Build the minimal Wayland compositor host and disable stock blur.
+- [ ] 1.7 Apply the renderer to the dock with a separate soft-shadow pass.
+- [ ] 1.8 Add the reduce-transparency fallback.
+- [ ] 1.9 Add the Wayland glass-region protocol.
+- [ ] 1.10 Add spring-based shape morphing.
 
 ## Repository pass completed
 

@@ -186,6 +186,16 @@ def test_dock_plasma_task_model():
     assert "applications:vibed-trash.desktop" not in dock_config
 
 
+def test_glass_preview_matches_spec():
+    spec = (ROOT / "Visuals.md").read_text()
+    section = spec.split(
+        "## 1C. THE REFERENCE PREVIEW (save as `custom/glass/demo.py`)\n", 1
+    )[1]
+    expected = section.split("```python\n", 1)[1].split("\n```", 1)[0] + "\n"
+    demo = (ROOT / "custom/glass/demo.py").read_text()
+    assert demo == expected
+
+
 def test_desktop_config():
     kwin = configparser.ConfigParser(interpolation=None)
     kwin.read(ROOT / "config/includes.chroot/etc/xdg/kwinrc")
@@ -207,5 +217,6 @@ if __name__ == "__main__":
     test_menu_uses_theme_tokens()
     test_dock_configuration_generation()
     test_dock_plasma_task_model()
+    test_glass_preview_matches_spec()
     test_desktop_config()
     print("visual source tests passed")

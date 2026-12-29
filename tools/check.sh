@@ -44,12 +44,25 @@ apt-get update
 apt-get build-dep -y kwin
 apt-get install -y \
   kwin-dev extra-cmake-modules build-essential cmake ninja-build pkg-config \
-  wayland-protocols glslang-tools python3 libxml2-utils qt6-declarative-dev-tools
+  wayland-protocols glslang-tools python3 libxml2-utils qt6-declarative-dev-tools \
+  python3-moderngl python3-pyqt6 libgl1 libegl1
 
 bash -n build.sh config/hooks/normal/050-vibed-install.hook.chroot
 find custom -name '*.py' -print0 | xargs -0 -n1 python3 -m py_compile
 python3 tests/visual_sources_test.py
 /usr/lib/qt6/bin/qmlformat custom/plasma-widgets/vibed-dock/contents/ui/main.qml >/dev/null
+shot_path=$(mktemp /tmp/vibed-glass-check.XXXXXX.png)
+trap 'rm -f "$shot_path"' EXIT
+QT_QPA_PLATFORM=offscreen python3 custom/glass/demo.py --shot "$shot_path"
+python3 - "$shot_path" <<'PY'
+from pathlib import Path
+import struct
+import sys
+
+data = Path(sys.argv[1]).read_bytes()
+assert data[:8] == b"\x89PNG\r\n\x1a\n"
+assert struct.unpack(">II", data[16:24]) == (1000, 640)
+PY
 python3 -m json.tool custom/theme/vibed-theme.json >/dev/null
 xmllint --noout custom/kwin-liquid-glass/vibed-liquid-glass.xml
 
