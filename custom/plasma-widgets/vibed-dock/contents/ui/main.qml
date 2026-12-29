@@ -21,7 +21,6 @@ PlasmoidItem {
     TaskManager.TasksModel {
         id: dockTasks
 
-        launcherList: Plasmoid.configuration.launchers
         sortMode: TaskManager.TasksModel.SortManual
         groupMode: TaskManager.TasksModel.GroupApplications
         separateLaunchers: true
@@ -31,6 +30,18 @@ PlasmoidItem {
         filterByVirtualDesktop: false
         filterByScreen: false
         filterByActivity: false
+
+        onLauncherListChanged: Plasmoid.configuration.launchers = launcherList
+
+        Component.onCompleted: launcherList = Plasmoid.configuration.launchers
+    }
+
+    Connections {
+        target: Plasmoid.configuration
+
+        function onLaunchersChanged() {
+            dockTasks.launcherList = Plasmoid.configuration.launchers;
+        }
     }
 
     function scaleFor(index) {
@@ -368,6 +379,26 @@ PlasmoidItem {
                     if (!Qt.openUrlExternally("trash:/")) {
                         console.warn("Unable to open the Trash location.");
                     }
+                }
+            }
+
+            DropArea {
+                id: trashDropArea
+
+                anchors.fill: parent
+
+                onDropped: function(drop) {
+                    const source = drop.source;
+                    if (!source || !source.model
+                            || (!source.model.IsLauncher && !source.model.HasLauncher)) {
+                        return;
+                    }
+
+                    if (!dockTasks.requestRemoveLauncher(source.model.LauncherUrl)) {
+                        console.warn("Unable to remove dock launcher:", source.model.LauncherUrl);
+                        return;
+                    }
+                    drop.acceptProposedAction();
                 }
             }
         }

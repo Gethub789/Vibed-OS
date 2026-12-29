@@ -159,6 +159,8 @@ def test_dock_plasma_task_model():
     ).read_text()
     assert "TaskManager.TasksModel {" in dock_qml
     assert "TaskManager.TasksModel.SortManual" in dock_qml
+    assert "onLauncherListChanged: Plasmoid.configuration.launchers = launcherList" in dock_qml
+    assert "function onLaunchersChanged()" in dock_qml
     assert "dockTasks.makeModelIndex(dockItem.index)" in dock_qml
     assert "dockTasks.requestActivate" in dock_qml
     assert "Math.cos(Math.PI * distance / radius)" in dock_qml
@@ -173,6 +175,8 @@ def test_dock_plasma_task_model():
     assert "dockTasks.syncLaunchers()" in dock_qml
     assert "dockTasks.requestAddLauncher" in dock_qml
     assert "dockTasks.requestRemoveLauncher" in dock_qml
+    assert "id: trashDropArea" in dock_qml
+    assert "dockTasks.requestRemoveLauncher(source.model.LauncherUrl)" in dock_qml
     assert "dockTasks.requestToggleMinimized" in dock_qml
     assert "dockTasks.requestClose" in dock_qml
     assert "applications:vibed-downloads.desktop" not in dock_config
