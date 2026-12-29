@@ -13,10 +13,10 @@ Plasma session; this host has none. Stage 1.2 ISO/runtime proof is deferred at
 the user's direction.
 Stock Plasma 6.3.6 lacks task-manager magnification; Stage 3.1 source review is
 done, and Stage 3.2 now has a custom panel applet with themed magnification,
-running markers, labels, Downloads/Trash footer actions, and auto-hide. Its
-basic launcher reordering and pin/remove/hide/quit context actions. Its QML
-parses and source tests pass, but interaction and visual behavior still need
-verification in Plasma.
+running markers, labels, a reduce-motion-aware startup bounce, Downloads/Trash
+footer actions, auto-hide, basic launcher reordering, and pin/remove/hide/quit
+context actions. Its QML parses and source tests pass, but interaction and
+visual behavior still need verification in Plasma.
 
 ## Stage 1.2 still required
 
@@ -40,8 +40,8 @@ Complete in the sequence specified by [`Visuals.md`](./Visuals.md):
   top-panel app-menu and status-item integration in Plasma.
 - **Stage 3 runtime/features:** verify the dock in Plasma; implement or verify
   drag-to-add/remove, complete window/options/show-in-files context actions,
-  launch bounce, badges, genie minimize, left/right placement, glass material,
-  and auto-hide behavior.
+  badges, genie minimize, left/right placement, glass material, and auto-hide
+  behavior.
 - **Stage 4:** window treatment, floating sidebar and progressive blur.
 - **Stage 5:** Control Center, notifications, search/launcher, widgets,
   folders, icons, lock screen, capsules, overview, window strip and app

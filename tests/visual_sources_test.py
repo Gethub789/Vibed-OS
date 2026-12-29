@@ -136,6 +136,7 @@ def test_dock_configuration_generation():
             for entry in config.iter(f"{namespace}entry")
         }
         theme = json.loads(theme_path.read_text())
+        assert defaults["reduceMotion"] == str(theme["motion"]["reduceMotion"]).lower()
         assert defaults["bottomOffset"] == str(theme["dock"]["bottomOffset"])
         assert defaults["panelHeight"] == str(theme["dock"]["panelHeight"])
         assert defaults["iconSize"] == str(theme["dock"]["iconSize"])
@@ -166,6 +167,8 @@ def test_dock_plasma_task_model():
     assert 'Qt.openUrlExternally("trash:/")' in dock_qml
     assert dock_qml.index("id: dockTasks") < dock_qml.index("id: downloadsItem")
     assert "taskReorderingEnabled: true" in dock_qml
+    assert "model.IsStartup && !Plasmoid.configuration.reduceMotion" in dock_qml
+    assert "Easing.OutBounce" in dock_qml
     assert "dockTasks.move(sourceIndex, dockItem.index)" in dock_qml
     assert "dockTasks.syncLaunchers()" in dock_qml
     assert "dockTasks.requestAddLauncher" in dock_qml

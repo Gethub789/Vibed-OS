@@ -77,6 +77,13 @@ PlasmoidItem {
                 width: Plasmoid.configuration.iconSize * scaleFactor
                 height: Plasmoid.configuration.iconSize * scaleFactor
                 y: (parent.height - height) / 2
+                transformOrigin: Item.Bottom
+
+                Component.onCompleted: {
+                    if (model.IsStartup && !Plasmoid.configuration.reduceMotion) {
+                        launchBounce.start();
+                    }
+                }
 
                 Drag.active: dragHandler.active
                 Drag.source: dockItem
@@ -93,6 +100,24 @@ PlasmoidItem {
                     NumberAnimation {
                         duration: 220
                         easing.type: Easing.OutCubic
+                    }
+                }
+                SequentialAnimation {
+                    id: launchBounce
+
+                    NumberAnimation {
+                        target: dockItem
+                        property: "scale"
+                        to: 1.24
+                        duration: 150
+                        easing.type: Easing.OutCubic
+                    }
+                    NumberAnimation {
+                        target: dockItem
+                        property: "scale"
+                        to: 1
+                        duration: 280
+                        easing.type: Easing.OutBounce
                     }
                 }
 

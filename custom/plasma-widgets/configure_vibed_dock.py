@@ -37,6 +37,7 @@ def main(argv):
         "DOCK_ICON_SIZE": dock["iconSize"],
         "DOCK_ICON_GAP": dock["iconGap"],
         "DOCK_MAGNIFICATION": dock["magnification"],
+        "REDUCE_MOTION": str(theme["motion"]["reduceMotion"]).lower(),
     }
 
     render(argv[2], argv[4], values)

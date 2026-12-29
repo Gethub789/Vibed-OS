@@ -5,6 +5,9 @@
       http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
   <kcfgfile name=""/>
   <group name="General">
+    <entry name="reduceMotion" type="Bool">
+      <default>@@REDUCE_MOTION@@</default>
+    </entry>
     <entry name="bottomOffset" type="Int">
       <default>@@DOCK_BOTTOM_OFFSET@@</default>
     </entry>
