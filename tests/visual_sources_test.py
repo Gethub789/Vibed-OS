@@ -43,6 +43,16 @@ def test_shell_sources():
     assert "Liquid Glass KWin plugin build failed; Plasma will fall back" not in hook
     assert 'test -f "${SRC}/kwin-liquid-glass/CMakeLists.txt"' in hook
     assert "cmake --install /tmp/build-liquidglass" in hook
+    assert 'test -f "${SRC}/kwin-stock-blur-fork/CMakeLists.txt"' in hook
+    assert "cmake --install /tmp/build-stock-blur" in hook
+
+    packages = (ROOT / "config/package-lists/05-apps.list.chroot").read_text()
+    assert "gnome-font-viewer" in packages
+    assert "kfontview" not in packages
+    assert "Exec=kfontview" not in hook
+    build_packages = (ROOT / "config/package-lists/06-dev-build.list.chroot").read_text()
+    assert "libkdecorations3-dev" in build_packages
+    assert "libxcb-composite0-dev" in build_packages
 
     kdeglobals = (ROOT / "config/includes.chroot/etc/xdg/kdeglobals").read_text()
     assert "breeze" not in kdeglobals.lower()
@@ -58,7 +68,12 @@ def test_desktop_config():
     assert glass["Bezel"] == "24"
     assert glass["Thickness"] == "40"
     assert glass["CornerRadius"] == "22"
+    assert kwin["Plugins"]["vibed-liquid-glassEnabled"] == "true"
+    assert kwin["Plugins"]["vibed-stock-blurEnabled"] == "true"
     assert kwin["Plugins"]["blurEnabled"] == "false"
+
+    effect = (ROOT / "custom/kwin-liquid-glass/src/liquidglasseffect.cpp").read_text()
+    assert 'QStringLiteral("kwin/effects/vibed-liquid-glass/shaders")' in effect
 
 
 if __name__ == "__main__":

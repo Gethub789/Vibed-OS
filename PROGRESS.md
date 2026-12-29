@@ -2,8 +2,8 @@
 
 - Done: Stage 0 — `tools/check.sh` is the single trixie/container check, install-hook plugin build failures are fatal, and the latest Actions run passed.
 - Repository pass: central theme tuning, stock-blur/KWin defaults, package optimization and skip notes have been added; the latest Visual implementation compile Actions run passed.
-- Current: Stage 1.2 — stock/trixie blur fork vendored and built; runtime loading is next and requires a trixie graphical session/VM.
-- Next: Stage 1.2 — install/load Vibed stock blur and Liquid Glass plugins in a real trixie Wayland session, then capture KWin activation logs.
+- Current: Stage 1.2 — build dependencies, fork installation, plugin IDs, font-viewer package, and shader path are corrected. `tools/check.sh` passes, including both effect builds. The follow-up ISO build is blocked because this host's Docker environment denies debootstrap chroot device setup.
+- Next: build the ISO on an unrestricted Debian trixie runner, then boot a real Wayland session/VM and capture KWin activation logs and visual evidence.
 
 ## Stage 0.3
 

@@ -7,7 +7,8 @@ theme=__aurorae__svg__VibedGlass
 Animations=true
 
 [Plugins]
-liquidglassEnabled=true
+vibed-liquid-glassEnabled=true
+vibed-stock-blurEnabled=true
 blurEnabled=false
 slidingpopupsEnabled=true
 overviewEnabled=true

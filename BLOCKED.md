@@ -44,3 +44,33 @@
 - Full continuity: KDE Connect and portal/KDE alternatives can be packaged, but
   Apple-equivalent shared keyboard/mouse, phone mirroring/webcam and relay are
   skipped as proprietary/hardware/platform-dependent.
+
+## Stage 1.2 image build
+
+- Blocked after three attempts at the same image-build task. Each ISO attempt
+  used a disposable copy under `/tmp`; implementation files in the worktree
+  were restored to their starting revision after the third failure.
+- First error: `E: Unable to locate package kfontview`. Attempted fix:
+  substitute the available `gnome-font-viewer` package and its executable.
+- Second error: CMake could not find `KDecoration3`. Attempted fix: add
+  `libkdecorations3-dev` to the build-only package list.
+- Third error: `fatal error: xcb/composite.h: No such file or directory`.
+  The stock-blur fork includes KWin's `utils/xcbutils.h`, which requires the
+  XCB Composite development headers. No further attempt was made.
+- Follow-up configuration: added `libkdecorations3-dev` and
+  `libxcb-composite0-dev` to the build-only package list, replaced unavailable
+  `kfontview` with `gnome-font-viewer`, added the stock-blur fork build/install
+  to the image hook, corrected effect plugin IDs, and aligned the Liquid Glass
+  shader lookup with its install path. `tools/check.sh` passed, including both
+  effect builds, but it does not exercise the ISO install hook.
+- The single follow-up ISO attempt stopped during debootstrap, before the
+  install hook. First error:
+  `/usr/sbin/debootstrap: 1858: cannot create /work/chroot/test-dev-null: Permission denied`.
+  The local Docker environment also denied `/dev/null` and `/dev/pts` setup,
+  so live-build cannot create its chroot device nodes here. This is an
+  environment limitation, not a plugin compilation result.
+- Best next action: run the ISO build on an unrestricted Debian trixie runner
+  with the required privileged chroot/device setup. Then boot it in a real
+  Wayland session/VM, verify both effects in KWin logs with built-in blur
+  disabled, and capture genuine visual evidence. Do not treat the standalone
+  `tools/check.sh` build as proof that the ISO install hook or runtime works.
