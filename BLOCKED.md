@@ -74,3 +74,19 @@
   Wayland session/VM, verify both effects in KWin logs with built-in blur
   disabled, and capture genuine visual evidence. Do not treat the standalone
   `tools/check.sh` build as proof that the ISO install hook or runtime works.
+
+## Stage 3 stock dock limitation
+
+- Debian trixie Plasma 6.3.6's stock `org.kde.plasma.icontasks` does not expose
+  dock magnification. Its `applets/taskmanager/package/contents/ui/ConfigAppearance.qml`
+  only configures icon spacing; `contents/config/main.xml` has no magnification
+  setting, and `contents/ui/Task.qml` sizes icons from panel thickness.
+- Closest alternative: a custom QML Plasma applet hosted in the bottom panel,
+  reusing Plasma's `TaskManager.TasksModel`. This keeps the dock in Plasma's
+  panel layer on Wayland rather than creating an unsupported standalone dock
+  window. Runtime interaction and visual proof still require a Plasma session.
+- Implementation status: the applet now has theme-driven magnification, task
+  indicators, hover labels, Downloads/Trash footer actions, panel auto-hide,
+  and a theme-generated panel layout. The QML parser and source checks pass.
+  Drag/reorder/remove, context menus, genie minimize, side placement, and glass
+  rendering are not implemented or runtime-verified.

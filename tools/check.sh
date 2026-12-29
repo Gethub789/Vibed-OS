@@ -44,11 +44,12 @@ apt-get update
 apt-get build-dep -y kwin
 apt-get install -y \
   kwin-dev extra-cmake-modules build-essential cmake ninja-build pkg-config \
-  wayland-protocols glslang-tools python3 libxml2-utils
+  wayland-protocols glslang-tools python3 libxml2-utils qt6-declarative-dev-tools
 
 bash -n build.sh config/hooks/normal/050-vibed-install.hook.chroot
 find custom -name '*.py' -print0 | xargs -0 -n1 python3 -m py_compile
 python3 tests/visual_sources_test.py
+/usr/lib/qt6/bin/qmlformat custom/plasma-widgets/vibed-dock/contents/ui/main.qml >/dev/null
 python3 -m json.tool custom/theme/vibed-theme.json >/dev/null
 xmllint --noout custom/kwin-liquid-glass/vibed-liquid-glass.xml
 

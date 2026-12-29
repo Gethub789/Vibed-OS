@@ -4,8 +4,9 @@
 - Repository pass: central theme tuning, stock-blur/KWin defaults, package optimization and skip notes have been added; the latest Visual implementation compile Actions run passed.
 - Done: Stage 2.1 — the Vibed menu reads its radius and hover accent from the shared theme.
 - Done: Stage 2.2 implementation — menu actions have original Vibed icons, shortcuts, and Locations/Power submenus; source checks and the trixie check pass.
-- Current: Stage 2 runtime verification — menu keyboard/screen-edge behavior and top-panel menu/status integration need a real Plasma session. Stage 1.2 ISO/runtime proof is deferred at the user's direction.
-- Next: Stage 3.1 — compare Plasma's stock dock capabilities against the dock spec before choosing whether a custom dock is needed. Stages 1.3–1.8 and 3–7 remain unfinished.
+- Done: Stage 3.2 implementation — a custom Plasma task applet provides theme-driven magnification, running indicators, hover labels, ordered Downloads/Trash actions, and panel auto-hide. Source tests and Qt QML parsing pass.
+- Current: Stage 3.3 — verify dock behavior and visual proof in a real Plasma session. Stage 2 runtime verification and Stage 1.2 ISO/runtime proof also need a real session and remain deferred.
+- Next: Continue feasible visual implementation after the required stage review; Stages 1.3–1.8, 2 runtime verification, Stage 3 runtime/missing interactions, and 4–7 remain unfinished.
 
 ## Stage 2 breakdown
 
@@ -15,8 +16,8 @@
 
 ## Stage 3 breakdown
 
-- [ ] 3.1 Inspect stock Plasma dock/task-manager capabilities against the dock spec.
-- [ ] 3.2 Configure supported behavior or propose a custom dock if stock Plasma cannot meet it.
+- [x] 3.1 Inspect stock Plasma dock/task-manager capabilities against the dock spec.
+- [x] 3.2 Implement a custom QML applet inside the Plasma panel for magnification and task presentation.
 - [ ] 3.3 Verify dock behavior and visual proof in a real Plasma session.
 
 ## Stage 0.3

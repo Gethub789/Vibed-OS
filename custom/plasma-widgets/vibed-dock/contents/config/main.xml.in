@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="bottomOffset" type="Int">
+      <default>@@DOCK_BOTTOM_OFFSET@@</default>
+    </entry>
+    <entry name="panelHeight" type="Int">
+      <default>@@DOCK_PANEL_HEIGHT@@</default>
+    </entry>
+    <entry name="iconSize" type="Int">
+      <default>@@DOCK_ICON_SIZE@@</default>
+    </entry>
+    <entry name="iconGap" type="Int">
+      <default>@@DOCK_ICON_GAP@@</default>
+    </entry>
+    <entry name="magnification" type="Double">
+      <default>@@DOCK_MAGNIFICATION@@</default>
+    </entry>
+    <entry name="launchers" type="StringList">
+      <default>applications:org.kde.dolphin.desktop,applications:vibed-launcher.desktop,applications:firefox-esr.desktop,applications:org.kde.neochat.desktop,applications:thunderbird.desktop,applications:vibetime.desktop,applications:vibed-notes.desktop,applications:vibed-pages.desktop,applications:org.kde.gwenview.desktop,applications:org.kde.elisa.desktop,applications:org.kde.discover.desktop,applications:org.kde.konsole.desktop,applications:vibed-settings.desktop,applications:vibed-stacks.desktop</default>
+    </entry>
+  </group>
+</kcfg>

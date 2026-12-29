@@ -20,6 +20,7 @@
   "dock": {
     "bottomOffset": 8,
     "radius": 22,
+    "panelHeight": 96,
     "iconSize": 52,
     "iconGap": 6,
     "magnification": 1.6,

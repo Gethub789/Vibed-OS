@@ -11,6 +11,11 @@ Stages 2.1 and 2.2 source implementations are in place and checked. Menu
 keyboard/screen-edge behavior and top-panel integration still need a real
 Plasma session; this host has none. Stage 1.2 ISO/runtime proof is deferred at
 the user's direction.
+Stock Plasma 6.3.6 lacks task-manager magnification; Stage 3.1 source review is
+done, and Stage 3.2 now has a custom panel applet with themed magnification,
+running markers, labels, Downloads/Trash footer actions, and auto-hide. Its
+QML parses and source tests pass, but interaction and visual behavior still need
+verification in Plasma.
 
 ## Stage 1.2 still required
 
@@ -32,7 +37,9 @@ Complete in the sequence specified by [`Visuals.md`](./Visuals.md):
   fallback; Wayland glass-region protocol; spring-based shape morphing.
 - **Stage 2 runtime:** verify menu keyboard navigation, screen-edge placement,
   top-panel app-menu and status-item integration in Plasma.
-- **Stage 3:** dock behavior and placement.
+- **Stage 3 runtime/features:** verify the dock in Plasma; implement or verify
+  drag-to-add/reorder/remove, right-click actions, launch bounce, badges, genie
+  minimize, left/right placement, glass material, and auto-hide behavior.
 - **Stage 4:** window treatment, floating sidebar and progressive blur.
 - **Stage 5:** Control Center, notifications, search/launcher, widgets,
   folders, icons, lock screen, capsules, overview, window strip and app

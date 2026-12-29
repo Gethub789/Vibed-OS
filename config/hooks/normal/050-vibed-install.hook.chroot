@@ -593,8 +593,17 @@ OnlyShowIn=KDE;
 EOF
 
 # 15. Plasma 6.3 default layout script (Top Menu Bar + Floating Dock)
-mkdir -p /usr/share/plasma/layout-templates/org.vibed.desktop.defaultPanel/contents
-cp -f "${SRC}/plasma-widgets/layout.js" /usr/share/plasma/layout-templates/org.vibed.desktop.defaultPanel/contents/layout.js
+DOCK_DIR=/usr/share/plasma/plasmoids/org.vibed.dock
+LAYOUT_DIR=/usr/share/plasma/layout-templates/org.vibed.desktop.defaultPanel/contents
+mkdir -p "${DOCK_DIR}/contents/ui" "${DOCK_DIR}/contents/config" "${LAYOUT_DIR}"
+install -Dm644 "${SRC}/plasma-widgets/vibed-dock/metadata.json" "${DOCK_DIR}/metadata.json"
+install -Dm644 "${SRC}/plasma-widgets/vibed-dock/contents/ui/main.qml" "${DOCK_DIR}/contents/ui/main.qml"
+python3 "${SRC}/plasma-widgets/configure_vibed_dock.py" \
+    "${SRC}/theme/vibed-theme.json" \
+    "${SRC}/plasma-widgets/vibed-dock/contents/config/main.xml.in" \
+    "${SRC}/plasma-widgets/layout.js.in" \
+    "${DOCK_DIR}/contents/config/main.xml" \
+    "${LAYOUT_DIR}/layout.js"
 cat > /usr/share/plasma/layout-templates/org.vibed.desktop.defaultPanel/metadata.json <<'EOF'
 {
     "KPlugin": {

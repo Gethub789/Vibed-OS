@@ -3,6 +3,9 @@
 import configparser
 import json
 import pathlib
+import subprocess
+import sys
+import tempfile
 import xml.etree.ElementTree as ET
 
 
@@ -22,6 +25,7 @@ def test_theme():
     assert theme["dock"]["iconSize"] == 52
     assert theme["dock"]["iconGap"] == 6
     assert theme["dock"]["magnification"] == 1.6
+    assert theme["dock"]["panelHeight"] == 96
     assert theme["windows"]["trafficLightSize"] == 14
     assert theme["type"]["uiSize"] == 13
     assert theme["color"]["accent"] == "#0A84FF"
@@ -30,13 +34,11 @@ def test_theme():
 
 
 def test_shell_sources():
-    layout = (ROOT / "custom/plasma-widgets/layout.js").read_text()
-    assert 'topBar.height = 30' in layout
-    assert 'dock.height = 68' in layout
-    assert 'tasks.writeConfig("iconSize", 52)' in layout
-    assert 'tasks.writeConfig("iconSpacing", 6)' in layout
-    assert '"applications:vibed-stacks.desktop"' in layout
-    assert '"applications:vibed-downloads.desktop"' not in layout
+    layout_template = (ROOT / "custom/plasma-widgets/layout.js.in").read_text()
+    assert "topBar.height = @@MENU_BAR_HEIGHT@@" in layout_template
+    assert "dock.height = @@DOCK_PANEL_HEIGHT@@" in layout_template
+    assert 'dock.addWidget("org.vibed.dock")' in layout_template
+    assert "org.kde.plasma.icontasks" not in layout_template
 
     hook = (ROOT / "config/hooks/normal/050-vibed-install.hook.chroot").read_text()
     assert ": <<'VIBED_ALIASES_REMOVED'" in hook
@@ -54,6 +56,13 @@ def test_shell_sources():
     build_packages = (ROOT / "config/package-lists/06-dev-build.list.chroot").read_text()
     assert "libkdecorations3-dev" in build_packages
     assert "libxcb-composite0-dev" in build_packages
+
+    dock = json.loads(
+        (ROOT / "custom/plasma-widgets/vibed-dock/metadata.json").read_text()
+    )
+    assert dock["KPlugin"]["Id"] == "org.vibed.dock"
+    assert 'DOCK_DIR=/usr/share/plasma/plasmoids/org.vibed.dock' in hook
+    assert "configure_vibed_dock.py" in hook
 
     kdeglobals = (ROOT / "config/includes.chroot/etc/xdg/kdeglobals").read_text()
     assert "breeze" not in kdeglobals.lower()
@@ -98,6 +107,68 @@ def test_menu_uses_theme_tokens():
     assert 'menu.addMenu(menu_icon("vibed-power"), "Power")' in menu
 
 
+def test_dock_configuration_generation():
+    config_template = ROOT / "custom/plasma-widgets/vibed-dock/contents/config/main.xml.in"
+    layout_template = ROOT / "custom/plasma-widgets/layout.js.in"
+    generator = ROOT / "custom/plasma-widgets/configure_vibed_dock.py"
+    theme_path = ROOT / "custom/theme/vibed-theme.json"
+
+    with tempfile.TemporaryDirectory() as directory:
+        config_output = pathlib.Path(directory) / "main.xml"
+        layout_output = pathlib.Path(directory) / "layout.js"
+        subprocess.run(
+            [
+                sys.executable,
+                str(generator),
+                str(theme_path),
+                str(config_template),
+                str(layout_template),
+                str(config_output),
+                str(layout_output),
+            ],
+            check=True,
+        )
+
+        config = ET.parse(config_output).getroot()
+        namespace = "{http://www.kde.org/standards/kcfg/1.0}"
+        defaults = {
+            entry.attrib["name"]: entry.find(f"{namespace}default").text
+            for entry in config.iter(f"{namespace}entry")
+        }
+        theme = json.loads(theme_path.read_text())
+        assert defaults["bottomOffset"] == str(theme["dock"]["bottomOffset"])
+        assert defaults["panelHeight"] == str(theme["dock"]["panelHeight"])
+        assert defaults["iconSize"] == str(theme["dock"]["iconSize"])
+        assert defaults["iconGap"] == str(theme["dock"]["iconGap"])
+        assert defaults["magnification"] == str(theme["dock"]["magnification"])
+
+        layout = layout_output.read_text()
+        assert "topBar.height = 30;" in layout
+        assert "dock.height = 96;" in layout
+        assert 'dock.hiding = "autohide";' in layout
+        assert "@@" not in layout
+
+
+def test_dock_plasma_task_model():
+    dock_qml = (
+        ROOT / "custom/plasma-widgets/vibed-dock/contents/ui/main.qml"
+    ).read_text()
+    dock_config = (
+        ROOT / "custom/plasma-widgets/vibed-dock/contents/config/main.xml.in"
+    ).read_text()
+    assert "TaskManager.TasksModel {" in dock_qml
+    assert "TaskManager.TasksModel.SortManual" in dock_qml
+    assert "dockTasks.makeModelIndex(dockItem.index)" in dock_qml
+    assert "dockTasks.requestActivate" in dock_qml
+    assert "Math.cos(Math.PI * distance / radius)" in dock_qml
+    assert "anchors.verticalCenterOffset: -Plasmoid.configuration.bottomOffset" in dock_qml
+    assert "StandardPaths.writableLocation(StandardPaths.DownloadLocation)" in dock_qml
+    assert 'Qt.openUrlExternally("trash:/")' in dock_qml
+    assert dock_qml.index("id: dockTasks") < dock_qml.index("id: downloadsItem")
+    assert "applications:vibed-downloads.desktop" not in dock_config
+    assert "applications:vibed-trash.desktop" not in dock_config
+
+
 def test_desktop_config():
     kwin = configparser.ConfigParser(interpolation=None)
     kwin.read(ROOT / "config/includes.chroot/etc/xdg/kwinrc")
@@ -117,5 +188,7 @@ if __name__ == "__main__":
     test_theme()
     test_shell_sources()
     test_menu_uses_theme_tokens()
+    test_dock_configuration_generation()
+    test_dock_plasma_task_model()
     test_desktop_config()
     print("visual source tests passed")

@@ -1,0 +1,268 @@
+import QtQuick
+import QtQuick.Layouts
+import QtCore
+
+import org.kde.kirigami as Kirigami
+import org.kde.plasma.plasmoid
+import org.kde.taskmanager as TaskManager
+
+PlasmoidItem {
+    id: root
+
+    property real pointerX: -1
+
+    preferredRepresentation: fullRepresentation
+    Layout.minimumWidth: dockRow.implicitWidth + 16
+    Layout.preferredWidth: dockRow.implicitWidth + 16
+    Layout.minimumHeight: Plasmoid.configuration.panelHeight
+    Layout.preferredHeight: Plasmoid.configuration.panelHeight
+
+    TaskManager.TasksModel {
+        id: dockTasks
+
+        launcherList: Plasmoid.configuration.launchers
+        sortMode: TaskManager.TasksModel.SortManual
+        groupMode: TaskManager.TasksModel.GroupApplications
+        separateLaunchers: true
+        hideActivatedLaunchers: false
+        launchInPlace: true
+        filterByVirtualDesktop: false
+        filterByScreen: false
+        filterByActivity: false
+    }
+
+    function scaleFor(index) {
+        if (pointerX < 0) {
+            return 1;
+        }
+
+        const iconSize = Plasmoid.configuration.iconSize;
+        const iconGap = Plasmoid.configuration.iconGap;
+        const radius = iconSize * 3;
+        const center = index * (iconSize + iconGap) + iconSize / 2;
+        const distance = Math.abs(pointerX - center);
+
+        if (distance >= radius) {
+            return 1;
+        }
+
+        const falloff = (1 + Math.cos(Math.PI * distance / radius)) / 2;
+        return 1 + (Plasmoid.configuration.magnification - 1) * falloff;
+    }
+
+    Row {
+        id: dockRow
+
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.verticalCenterOffset: -Plasmoid.configuration.bottomOffset
+        height: parent.height
+        spacing: Plasmoid.configuration.iconGap
+
+        Repeater {
+            id: taskRepeater
+
+            model: dockTasks
+
+            delegate: Item {
+                id: dockItem
+
+                required property var model
+                required property int index
+
+                readonly property real scaleFactor: root.scaleFor(index)
+
+                width: Plasmoid.configuration.iconSize * scaleFactor
+                height: Plasmoid.configuration.iconSize * scaleFactor
+                y: (parent.height - height) / 2
+
+                Behavior on width {
+                    NumberAnimation {
+                        duration: 220
+                        easing.type: Easing.OutCubic
+                    }
+                }
+                Behavior on height {
+                    NumberAnimation {
+                        duration: 220
+                        easing.type: Easing.OutCubic
+                    }
+                }
+
+                Kirigami.Icon {
+                    id: taskIcon
+
+                    source: dockItem.model.decoration
+                    width: Plasmoid.configuration.iconSize * dockItem.scaleFactor
+                    height: width
+                    y: (dockItem.height - height) / 2
+                }
+
+                Rectangle {
+                    visible: dockItem.model.IsWindow
+                    width: 6
+                    height: 6
+                    radius: 3
+                    anchors.horizontalCenter: taskIcon.horizontalCenter
+                    anchors.bottom: parent.bottom
+                    color: dockItem.model.IsActive ? "#0A84FF" : "#b3ffffff"
+                }
+
+                Text {
+                    visible: pointerArea.containsMouse
+                    text: dockItem.model.display
+                    color: "#f8fafc"
+                    font.pixelSize: 12
+                    anchors.horizontalCenter: taskIcon.horizontalCenter
+                    anchors.bottom: taskIcon.top
+                    anchors.bottomMargin: 6
+                }
+
+                MouseArea {
+                    id: pointerArea
+
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    acceptedButtons: Qt.LeftButton
+
+                    onEntered: root.pointerX = dockItem.x + width / 2
+                    onPositionChanged: function(mouse) {
+                        root.pointerX = dockItem.x + mouse.x;
+                    }
+                    onExited: root.pointerX = -1
+                    onClicked: dockTasks.requestActivate(dockTasks.makeModelIndex(dockItem.index))
+                }
+            }
+        }
+
+        Rectangle {
+            width: 1
+            height: 40
+            anchors.verticalCenter: parent.verticalCenter
+            color: "#80ffffff"
+        }
+
+        Item {
+            id: downloadsItem
+
+            readonly property real scaleFactor: root.scaleFor(taskRepeater.count + 1)
+
+            width: Plasmoid.configuration.iconSize * scaleFactor
+            height: width
+            y: (parent.height - height) / 2
+
+            Behavior on width {
+                NumberAnimation {
+                    duration: 220
+                    easing.type: Easing.OutCubic
+                }
+            }
+            Behavior on height {
+                NumberAnimation {
+                    duration: 220
+                    easing.type: Easing.OutCubic
+                }
+            }
+
+            Kirigami.Icon {
+                id: downloadsIcon
+
+                source: "vibed-downloads"
+                width: Plasmoid.configuration.iconSize * downloadsItem.scaleFactor
+                height: width
+                anchors.centerIn: parent
+            }
+
+            Text {
+                visible: downloadsPointer.containsMouse
+                text: StandardPaths.displayName(StandardPaths.DownloadLocation)
+                color: "#f8fafc"
+                font.pixelSize: 12
+                anchors.horizontalCenter: downloadsIcon.horizontalCenter
+                anchors.bottom: downloadsIcon.top
+                anchors.bottomMargin: 6
+            }
+
+            MouseArea {
+                id: downloadsPointer
+
+                anchors.fill: parent
+                hoverEnabled: true
+                acceptedButtons: Qt.LeftButton
+
+                onEntered: root.pointerX = downloadsItem.x + width / 2
+                onPositionChanged: function(mouse) {
+                    root.pointerX = downloadsItem.x + mouse.x;
+                }
+                onExited: root.pointerX = -1
+                onClicked: {
+                    const location = StandardPaths.writableLocation(StandardPaths.DownloadLocation);
+                    if (location.toString().length === 0 || !Qt.openUrlExternally(location)) {
+                        console.warn("Unable to open the Downloads folder:", location);
+                    }
+                }
+            }
+        }
+
+        Item {
+            id: trashItem
+
+            readonly property real scaleFactor: root.scaleFor(taskRepeater.count + 2)
+
+            width: Plasmoid.configuration.iconSize * scaleFactor
+            height: width
+            y: (parent.height - height) / 2
+
+            Behavior on width {
+                NumberAnimation {
+                    duration: 220
+                    easing.type: Easing.OutCubic
+                }
+            }
+            Behavior on height {
+                NumberAnimation {
+                    duration: 220
+                    easing.type: Easing.OutCubic
+                }
+            }
+
+            Kirigami.Icon {
+                id: trashIcon
+
+                source: "vibed-trash"
+                width: Plasmoid.configuration.iconSize * trashItem.scaleFactor
+                height: width
+                anchors.centerIn: parent
+            }
+
+            Text {
+                visible: trashPointer.containsMouse
+                text: qsTr("Trash")
+                color: "#f8fafc"
+                font.pixelSize: 12
+                anchors.horizontalCenter: trashIcon.horizontalCenter
+                anchors.bottom: trashIcon.top
+                anchors.bottomMargin: 6
+            }
+
+            MouseArea {
+                id: trashPointer
+
+                anchors.fill: parent
+                hoverEnabled: true
+                acceptedButtons: Qt.LeftButton
+
+                onEntered: root.pointerX = trashItem.x + width / 2
+                onPositionChanged: function(mouse) {
+                    root.pointerX = trashItem.x + mouse.x;
+                }
+                onExited: root.pointerX = -1
+                onClicked: {
+                    if (!Qt.openUrlExternally("trash:/")) {
+                        console.warn("Unable to open the Trash location.");
+                    }
+                }
+            }
+        }
+    }
+}
