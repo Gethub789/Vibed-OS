@@ -1,24 +1,26 @@
 # Unfinished visual work
 
-The current implementation task is blocked at Stage 1.2. The recorded
-dependency/configuration fixes are in place and `tools/check.sh` passed,
-including both effect builds. The follow-up ISO build stopped during
-debootstrap because this host's Docker environment denied chroot device setup,
-before reaching the install hook. See the “Stage 1.2 image build” entry in
-[`BLOCKED.md`](./BLOCKED.md) for the exact error and next environment
-requirement.
+Stage 1.2 source/configuration fixes are in place and `tools/check.sh` passed,
+including both effect builds. The ISO install hook and runtime are still
+unverified. The fixes are on the `stage-1-2-build-fixes` branch; the ISO can be
+built through the existing GitHub Actions workflow on that branch. The local
+ISO attempt stopped during debootstrap before reaching the install hook. See
+the “Stage 1.2 image build” entry in [`BLOCKED.md`](./BLOCKED.md) for details.
+
+No implementation work has been done on Stage 1.3 through Stage 7.
 
 ## Stage 1.2 still required
 
-- Verify the updated dependency list, stock-blur fork install hook, font-viewer
-  replacement, KWin plugin IDs, and shader lookup in an actual ISO build.
+- Run the ISO workflow on `stage-1-2-build-fixes` and verify the updated
+  dependency list, stock-blur fork install hook, font-viewer replacement, KWin
+  plugin IDs, and shader lookup in the resulting image.
 - Build and boot the ISO in a trixie Wayland session/VM; verify both plugins in
   KWin logs with built-in blur disabled. The host is Ubuntu noble with no KWin
   session, Wayland socket, or QEMU executable.
 - Capture genuine runtime/visual evidence; compilation and source checks are
   not runtime proof.
 
-## Later work, not started
+## Stages 1.3–7, not started
 
 Complete in the sequence specified by [`Visuals.md`](./Visuals.md):
 
